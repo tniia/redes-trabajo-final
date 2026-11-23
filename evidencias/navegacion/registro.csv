@@ -1,0 +1,4 @@
+protocolo,fecha,chrome_version,sistema,accion,herramienta,evidencia,estado,resultado
+HTTP,,,,,,,pendiente,
+DNS,,,,,,,pendiente,
+TLS,,,,,,,pendiente,
