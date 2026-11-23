@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/laboratorio.css">
+  <title>Navegación web | Laboratorio de redes</title>
+  <script src="http.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca"><a href="../../">Laboratorio de redes</a> <span>RyCD · 2026B</span></div>
+  </header>
+  <main class="contenedor modulo">
+    <header class="encabezado-modulo">
+      <h1>Navegación web</h1>
+      <p>Sigue una solicitud desde que se resuelve el nombre hasta que el navegador recibe una respuesta.</p>
+    </header>
+    <section class="prueba" id="http">
+      <h2>HTTP</h2>
+      <p>Abre Red en DevTools y pulsa Solicitar archivo.</p>
+      <button id="solicitar" class="boton" type="button">Solicitar archivo</button>
+      <pre id="resultado" role="status" aria-live="polite">Pulsa el botón para enviar una solicitud HTTP.</pre>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>Chrome DevTools · Red → Headers</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Solicitud de prueba-http.txt con método, estado y protocolo.</dd>
+      </dl>
+    </section>
+    <section class="prueba" id="dns">
+      <h2>DNS</h2>
+      <p>Inicia el registro y abre un dominio que puedas identificar en la prueba.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>Chrome NetLog o Wireshark · dns</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Consulta y respuesta DNS vinculadas al dominio.</dd>
+      </dl>
+    </section>
+    <section class="prueba" id="tls">
+      <h2>TLS</h2>
+      <p>Abre una página HTTPS y selecciona su origen en Seguridad.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>Chrome DevTools · Privacidad y seguridad</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Versión de TLS y datos de la conexión del origen.</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

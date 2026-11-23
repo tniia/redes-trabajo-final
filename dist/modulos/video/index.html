@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/laboratorio.css">
+  <title>Video en tiempo real | Laboratorio de redes</title>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca"><a href="../../">Laboratorio de redes</a> <span>RyCD · 2026B</span></div>
+  </header>
+  <main class="contenedor modulo">
+    <header class="encabezado-modulo">
+      <h1>Video en tiempo real</h1>
+      <p>Observa la negociación entre dos pares WebRTC, sus medios y los informes de recepción.</p>
+    </header>
+    <section class="prueba" id="stun">
+      <h2>STUN</h2>
+      <p>Inicia una negociación ICE entre pares de prueba y registra la conversación.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>Wireshark · stun</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Solicitud Binding y respuesta de la misma transacción.</dd>
+      </dl>
+    </section>
+    <section class="prueba" id="rtp">
+      <h2>RTP</h2>
+      <p>Envía unos segundos de video de prueba entre los pares.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>WebRTC · getStats()</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Cambio en los contadores de medios outbound-rtp o inbound-rtp.</dd>
+      </dl>
+    </section>
+    <section class="prueba" id="rtcp">
+      <h2>RTCP</h2>
+      <p>Espera hasta que aparezcan las estadísticas remotas vinculadas al flujo de video.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>WebRTC · getStats()</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Informe remote-inbound-rtp que permita identificar el flujo y un dato de recepción.</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

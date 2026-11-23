@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/laboratorio.css">
+  <title>Mensajería | Laboratorio de redes</title>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca"><a href="../../">Laboratorio de redes</a> <span>RyCD · 2026B</span></div>
+  </header>
+  <main class="contenedor modulo">
+    <header class="encabezado-modulo">
+      <h1>Mensajería</h1>
+      <p>Examina un intercambio WebSocket y el transporte de un canal de datos WebRTC.</p>
+    </header>
+    <section class="prueba" id="websocket">
+      <h2>WebSocket</h2>
+      <p>Conecta a un servidor de eco de prueba y envía un mensaje único.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>Chrome DevTools · Red → WS → Messages</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Mensaje enviado y respuesta recibida en la misma conexión.</dd>
+      </dl>
+    </section>
+    <section class="prueba" id="dtls">
+      <h2>DTLS</h2>
+      <p>Establece un canal de datos entre dos pares WebRTC.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>WebRTC · estado del transporte DTLS</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Estado connected del transporte de ese canal.</dd>
+      </dl>
+    </section>
+    <section class="prueba" id="sctp">
+      <h2>SCTP</h2>
+      <p>Envía un mensaje en el canal de datos y revisa la negociación.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>WebRTC · pc.sctp y SDP</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Estado SCTP, atributo a=sctp-port y entrega del mensaje.</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

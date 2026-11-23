@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorio de verificación de protocolos de red en Chrome.">
+  <link rel="stylesheet" href="assets/laboratorio.css">
+  <title>Laboratorio de protocolos en Chrome</title>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca">Laboratorio de redes <span>RyCD · 2026B</span></div>
+  </header>
+  <main class="contenedor">
+    <section class="intro">
+      <p class="etiqueta">Prácticas en Chrome</p>
+      <h1>Protocolos de red<br>en el navegador</h1>
+      <p class="bajada">Comprueba qué ocurre en la red al abrir una página, intercambiar mensajes y transmitir video.</p>
+      <a class="boton" href="modulos/navegacion/#http">Empezar con HTTP</a>
+    </section>
+    <section class="modulos" aria-labelledby="titulo-modulos">
+      <h2 id="titulo-modulos">Módulos de verificación</h2>
+      <div class="cuadricula">
+        <a class="tarjeta" href="modulos/navegacion/">
+          <h3>Navegación web</h3>
+          <p>Inspecciona una solicitud, la resolución del dominio y la conexión segura.</p>
+          <span class="protocolos">HTTP · DNS · TLS</span>
+        </a>
+        <a class="tarjeta" href="modulos/transporte/">
+          <h3>Transporte</h3>
+          <p>Identifica cómo se establece una conexión y cómo se transportan sus datos.</p>
+          <span class="protocolos">TCP · UDP · QUIC</span>
+        </a>
+        <a class="tarjeta" href="modulos/direccionamiento/">
+          <h3>Direccionamiento</h3>
+          <p>Compara las dos familias IP y observa la resolución de direcciones en la red local.</p>
+          <span class="protocolos">IPv4 · IPv6 · ARP</span>
+        </a>
+        <a class="tarjeta" href="modulos/mensajeria/">
+          <h3>Mensajería</h3>
+          <p>Sigue el intercambio de mensajes y el transporte de un canal de datos.</p>
+          <span class="protocolos">WebSocket · DTLS · SCTP</span>
+        </a>
+        <a class="tarjeta" href="modulos/video/">
+          <h3>Video en tiempo real</h3>
+          <p>Examina la conexión entre pares, la transmisión y los informes de recepción.</p>
+          <span class="protocolos">STUN · RTP · RTCP</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="contenedor pie">Trabajo final de Redes y Comunicación de Datos</footer>
+</body>
+</html>

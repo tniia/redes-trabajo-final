@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../assets/laboratorio.css">
+  <title>Direccionamiento | Laboratorio de redes</title>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca"><a href="../../">Laboratorio de redes</a> <span>RyCD · 2026B</span></div>
+  </header>
+  <main class="contenedor modulo">
+    <header class="encabezado-modulo">
+      <h1>Direccionamiento</h1>
+      <p>Compara las direcciones IP y observa cómo la red local identifica al siguiente equipo.</p>
+    </header>
+    <section class="prueba" id="ipv4">
+      <h2>IPv4</h2>
+      <p>Abre http://127.0.0.1:8765/ y captura en loopback.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>Wireshark · ip &amp;&amp; tcp.port == 8765</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Encabezado IPv4 con origen y destino.</dd>
+      </dl>
+    </section>
+    <section class="prueba" id="ipv6">
+      <h2>IPv6</h2>
+      <p>Ejecuta el servidor de prueba en ::1 y visita http://[::1]:8766/.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>Wireshark · ipv6 &amp;&amp; tcp.port == 8766</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Encabezado IPv6 con origen y destino.</dd>
+      </dl>
+    </section>
+    <section class="prueba" id="arp">
+      <h2>ARP</h2>
+      <p>Abre la URL de un equipo de práctica en la misma red y captura en la interfaz local.</p>
+      <dl>
+        <dt>Dónde observar</dt>
+        <dd>Wireshark · arp</dd>
+        <dt>Evidencia esperada</dt>
+        <dd>Solicitud y respuesta ARP del equipo con el que Chrome se conecta.</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
