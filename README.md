@@ -14,6 +14,17 @@ Abre [el laboratorio](http://127.0.0.1:8765/) en Chrome. En Windows, usa `py -3`
 
 Para recorrer el diseño desde los archivos, abre `dist/index.html`. Para ejecutar la solicitud del piloto HTTP, entra por el servidor local.
 
+### Mensajería WebSocket
+
+El piloto HTTP y las fichas solo requieren Python. Para probar el eco WebSocket, deja abierto el servidor del paso anterior y ejecuta en otra terminal con Node.js:
+
+```sh
+npm --prefix servidores/mensajeria ci
+npm --prefix servidores/mensajeria start
+```
+
+La instalación se hace una vez. Abre [Mensajería](http://127.0.0.1:8765/modulos/mensajeria/#websocket) y pulsa **Enviar mensaje** con DevTools abierto. El servidor de eco escucha en `127.0.0.1:8767` y usa [ws](https://github.com/websockets/ws).
+
 ## Trabajar en equipo
 
 - [Plan, reparto de desarrollo e informe, y criterios de entrega](docs/PLAN.md)
@@ -21,4 +32,4 @@ Para recorrer el diseño desde los archivos, abre `dist/index.html`. Para ejecut
 - [Formato para registrar evidencias](evidencias/README.md)
 - [Plantilla del informe de Redes](https://docs.google.com/document/d/1be_UWIql_KW5pv3pf1ZYgfE-e7-QCYuoG9_43l5sSJo)
 
-La prueba HTTP sirve como ejemplo de una prueba ejecutable. Las demás fichas indican el procedimiento y la señal que debe verificar cada responsable. El resultado de cada prueba se registra en su módulo y en el informe del grupo.
+HTTP y WebSocket tienen demos ejecutables. Las demás fichas indican el procedimiento y la señal que debe verificar cada responsable. El resultado de cada prueba se registra en su módulo y en el informe del grupo.

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/laboratorio.css">
   <title>Mensajería | Laboratorio de redes</title>
+  <script src="websocket.js" defer></script>
 </head>
 <body>
   <header class="cabecera">
@@ -25,7 +26,15 @@
     </nav>
     <section class="prueba" id="websocket">
       <h2>WebSocket</h2>
-      <p>Conecta a un servidor de eco de prueba y envía un mensaje único.</p>
+      <p>Abre Red en DevTools y envía un mensaje. El servidor local devolverá el mismo texto por WebSocket.</p>
+      <form class="formulario-eco" id="formulario-eco">
+        <label for="mensaje-eco">Mensaje de prueba</label>
+        <div>
+          <input id="mensaje-eco" type="text" value="Hola, laboratorio" maxlength="200" required>
+          <button id="enviar-eco" class="boton" type="submit">Enviar mensaje</button>
+        </div>
+      </form>
+      <pre id="resultado-eco" role="status" aria-live="polite">El resultado se mostrará aquí.</pre>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -33,7 +42,7 @@
         </div>
         <div>
           <dt>Evidencia esperada</dt>
-          <dd>Mensaje enviado y respuesta recibida en la misma conexión.</dd>
+          <dd>En la conexión /eco, respuesta de actualización HTTP 101 y mensajes enviados y recibidos en Messages.</dd>
         </div>
       </dl>
     </section>

@@ -1,0 +1,11 @@
+{
+  "name": "eco-websocket-rycd",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.js"
+  },
+  "dependencies": {
+    "ws": "8.22.1"
+  }
+}

@@ -400,3 +400,31 @@ h1 {
   .tarjeta { min-height: 0; }
   .prueba dl { grid-template-columns: 1fr; }
 }
+
+.formulario-eco label {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 750;
+}
+
+.formulario-eco div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.formulario-eco input {
+  flex: 1 1 15rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .55rem .7rem;
+  border: 1px solid #8298ad;
+  border-radius: .5rem;
+  color: inherit;
+  font: inherit;
+}
+
+.formulario-eco input:focus-visible {
+  outline: 3px solid #2670d8;
+  outline-offset: 3px;
+}

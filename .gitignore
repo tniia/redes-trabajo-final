@@ -5,3 +5,5 @@ __pycache__/
 *.pcapng
 *.har
 *netlog*.json
+
+node_modules/
