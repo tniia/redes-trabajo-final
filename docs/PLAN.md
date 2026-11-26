@@ -4,23 +4,31 @@
 
 ## Reparto para cinco integrantes
 
-Los roles quedan numerados hasta confirmar nombres y códigos. Cada persona modifica su carpeta en `dist/modulos/` y su carpeta en `evidencias/`. Cada rama parte de `main` y puede ejecutarse con el mismo servidor. Una prueba externa usa su propio destino y una demo WebRTC establece sus propios pares. Las revisiones cruzadas empiezan al tener un borrador que se pueda repetir.
+El reparto sigue el orden de los integrantes del equipo. Los códigos se completan en la carátula del informe. Cada persona modifica su carpeta en `dist/modulos/` y su carpeta en `evidencias/`. Cada rama parte de `main` y puede ejecutarse con el mismo servidor. Una prueba externa usa su propio destino y una demo WebRTC establece sus propios pares. Las revisiones cruzadas empiezan al tener un borrador que se pueda repetir.
 
-| Rol y rama | Pruebas y dificultad estimada | Responsabilidad de integración | Exposición |
+| Integrante y rama | Pruebas y dificultad estimada | Responsabilidad de integración | Exposición |
 |---|---|---|---|
-| 1 · `modulo/navegacion` | **Inicial.** HTTP, DNS y TLS. La demo HTTP ya está lista. Faltan las pruebas de resolución y conexión segura. | Coordina la portada, redacta carátula e introducción y reúne las diapositivas que entrega cada integrante. | Presenta el objetivo y demuestra HTTP. |
-| 2 · `modulo/transporte` | **Intermedia.** TCP, UDP y QUIC. Usa el recurso TCP local y una conexión que negocie HTTP/3. | Redacta entorno y metodología. Prueba desde una copia limpia que el procedimiento de ejecución se puede seguir. | Compara TCP con QUIC sobre UDP. |
-| 3 · `modulo/direccionamiento` | **Intermedia.** IPv4, IPv6 y ARP. Los dos accesos IP están listos. ARP requiere una captura en la red local. | Reúne la tabla de resultados, los anexos y las conclusiones breves de cada integrante. | Compara los encabezados IP y explica qué papel cumple ARP. |
-| 4 · `modulo/mensajeria` | **Intermedia-alta.** WebSocket, DTLS y SCTP. El eco WebSocket está listo. Queda preparar un canal de datos WebRTC para comprobar DTLS y SCTP. | Integra la explicación del código a partir de los archivos y párrafos que aporta cada responsable. | Envía un mensaje y explica qué muestra el transporte del canal de datos. |
-| 5 · `modulo/video` | **Alta.** STUN, RTP y RTCP. Prepara una sesión WebRTC con video de prueba y recoge las evidencias de conectividad, medios y control. | Redacta su aporte sobre los medios en tiempo real. Los demás aportan sus propios párrafos sobre la importancia de los conceptos de redes. | Explica qué demuestra cada dato de la sesión de video. |
+| 1. **Sandra Gabriela Aliaga Chaiña** · `modulo/navegacion` | **Inicial.** HTTP, DNS y TLS. La demo HTTP ya está lista. Faltan las pruebas de resolución y conexión segura. | Coordina la portada, redacta carátula e introducción y reúne las diapositivas que entrega cada integrante. | Presenta el objetivo y demuestra HTTP. |
+| 2. **Tania Luz Ayque Puraca** · `modulo/transporte` | **Intermedia.** TCP, UDP y QUIC. Usa el recurso TCP local y una conexión que negocie HTTP/3. | Redacta entorno y metodología. Prueba desde una copia limpia que el procedimiento de ejecución se puede seguir. | Compara TCP con QUIC sobre UDP. |
+| 3. **Josue Claudio Quispe Pauccar** · `modulo/direccionamiento` | **Intermedia.** IPv4, IPv6 y ARP. Los dos accesos IP están listos. ARP requiere una captura en la red local. | Reúne la tabla de resultados, los anexos y las conclusiones breves de cada integrante. | Compara los encabezados IP y explica qué papel cumple ARP. |
+| 4. **Diego Hans Schreiber Landeo** · `modulo/mensajeria` | **Intermedia-alta.** WebSocket, DTLS y SCTP. El eco WebSocket está listo. Queda preparar un canal de datos WebRTC para comprobar DTLS y SCTP. | Integra la explicación del código a partir de los archivos y párrafos que aporta cada responsable. | Envía un mensaje y explica qué muestra el transporte del canal de datos. |
+| 5. **Flor De Liz Velzquez Quispe** · `modulo/video` | **Alta.** STUN, RTP y RTCP. Prepara una sesión WebRTC con video de prueba y recoge las evidencias de conectividad, medios y control. | Redacta su aporte sobre los medios en tiempo real. Los demás aportan sus propios párrafos sobre la importancia de los conceptos de redes. | Explica qué demuestra cada dato de la sesión de video. |
 
 Cada integrante entrega sus tres evidencias, una conclusión breve y una diapositiva de su módulo. Video concentra la mayor carga de implementación. Mensajería y Video pueden partir de las [demos oficiales de WebRTC](https://webrtc.github.io/samples/) y ejecutar sus pruebas por separado. Si incorporan código externo, registren la fuente y la licencia. La dificultad de QUIC y ARP depende de la red de prueba.
+
+## Guion breve para la exposición
+
+- **Apertura.** Sandra presenta la pregunta del proyecto, el navegador elegido y cómo se recoge una evidencia.
+- **Cinco módulos.** Una diapositiva por persona con su acción de prueba, una captura legible y el dato exacto que demuestra el protocolo. Durante la exposición se puede acompañar la captura con una demo de la web.
+- **Cierre.** Una diapositiva con los resultados comprobados y la conclusión del equipo. Los anexos del informe reúnen las evidencias de los 15 protocolos.
+
+La presentación es el apoyo visual de la exposición. En el módulo Video, Flor usa un clip o animación de prueba para generar tráfico WebRTC y explicar la conectividad, el flujo de medios y los informes del receptor. El PDF pide presentación y exposición grupal.
 
 ## Fechas internas propuestas
 
 | Fecha | Hito | Comprobación |
 |---|---|---|
-| 26–27 nov. | Confirmar responsables y accesos, consultar al docente y obtener una primera evidencia por módulo | Repetir la evidencia piloto y probar temprano IPv6, ARP, QUIC y WebRTC en los equipos que se usarán. |
+| 26–27 nov. | Confirmar accesos, consultar al docente y obtener una primera evidencia por módulo | Repetir la evidencia piloto y probar temprano IPv6, ARP, QUIC y WebRTC en los equipos que se usarán. |
 | 28–29 nov. | Completar módulos y capturas | Cada integrante sube cambios y tres registros. Revisión cruzada circular: 1 revisa a 2, 2 a 3, 3 a 4, 4 a 5 y 5 a 1. |
 | 30 nov.–2 dic. | Integrar web, evidencias e informe | Verificar enlaces, ejecutar desde una copia limpia y resolver pruebas inconclusas o repetidas. |
 | 3 dic. | Ensayar y congelar la entrega | Los cinco ensayan su parte. Revisar informe, código y presentación. |
