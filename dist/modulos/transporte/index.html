@@ -8,41 +8,61 @@
 </head>
 <body>
   <header class="cabecera">
-    <div class="contenedor marca"><a href="../../">Laboratorio de redes</a> <span>RyCD · 2026B</span></div>
+    <div class="contenedor marca">
+      <a class="identidad" href="../../index.html">Laboratorio de redes</a>
+      <span>RyCD · 2026B</span>
+    </div>
   </header>
   <main class="contenedor modulo">
     <header class="encabezado-modulo">
       <h1>Transporte</h1>
       <p>Identifica los protocolos que llevan las solicitudes entre el navegador y el servidor.</p>
     </header>
+    <nav class="indice-pruebas" aria-label="Pruebas del módulo">
+      <a href="#tcp">TCP</a>
+      <a href="#udp">UDP</a>
+      <a href="#quic">QUIC</a>
+    </nav>
     <section class="prueba" id="tcp">
       <h2>TCP</h2>
       <p>Inicia una captura de loopback y abre el laboratorio en una conexión nueva.</p>
       <dl>
-        <dt>Dónde observar</dt>
-        <dd>Wireshark · tcp.port == 8765</dd>
-        <dt>Evidencia esperada</dt>
-        <dd>SYN, SYN/ACK y ACK del mismo flujo.</dd>
+        <div>
+          <dt>Dónde observar</dt>
+          <dd>Wireshark · tcp.port == 8765</dd>
+        </div>
+        <div>
+          <dt>Evidencia esperada</dt>
+          <dd>SYN, SYN/ACK y ACK del mismo flujo.</dd>
+        </div>
       </dl>
     </section>
     <section class="prueba" id="udp">
       <h2>UDP</h2>
       <p>Visita un sitio de prueba que negocie HTTP/3 y captura su tráfico.</p>
       <dl>
-        <dt>Dónde observar</dt>
-        <dd>Wireshark · udp</dd>
-        <dt>Evidencia esperada</dt>
-        <dd>Encabezado UDP y puertos del flujo correspondiente.</dd>
+        <div>
+          <dt>Dónde observar</dt>
+          <dd>Wireshark · udp</dd>
+        </div>
+        <div>
+          <dt>Evidencia esperada</dt>
+          <dd>Encabezado UDP y puertos del flujo correspondiente.</dd>
+        </div>
       </dl>
     </section>
     <section class="prueba" id="quic">
       <h2>QUIC</h2>
       <p>Reúne la evidencia del mismo destino HTTPS en Chrome y en la captura.</p>
       <dl>
-        <dt>Dónde observar</dt>
-        <dd>Chrome DevTools · Red → Protocol y Wireshark · quic</dd>
-        <dt>Evidencia esperada</dt>
-        <dd>Una solicitud con h3 y los paquetes QUIC asociados.</dd>
+        <div>
+          <dt>Dónde observar</dt>
+          <dd>Chrome DevTools · Red → Protocol y Wireshark · quic</dd>
+        </div>
+        <div>
+          <dt>Evidencia esperada</dt>
+          <dd>Una solicitud con h3 y los paquetes QUIC asociados.</dd>
+        </div>
       </dl>
     </section>
   </main>

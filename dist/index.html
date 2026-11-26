@@ -9,42 +9,58 @@
 </head>
 <body>
   <header class="cabecera">
-    <div class="contenedor marca">Laboratorio de redes <span>RyCD · 2026B</span></div>
+    <div class="contenedor marca">
+      <a class="identidad" href="index.html">Laboratorio de redes</a>
+      <span>RyCD · 2026B</span>
+    </div>
   </header>
   <main class="contenedor">
-    <section class="intro">
-      <p class="etiqueta">Prácticas en Chrome</p>
-      <h1>Protocolos de red<br>en el navegador</h1>
-      <p class="bajada">Comprueba qué ocurre en la red al abrir una página, intercambiar mensajes y transmitir video.</p>
-      <a class="boton" href="modulos/navegacion/#http">Empezar con HTTP</a>
+    <section class="intro" aria-labelledby="titulo">
+      <div class="intro-texto">
+        <p class="etiqueta">Prácticas en Chrome</p>
+        <h1 id="titulo">Protocolos de red <span>en el navegador</span></h1>
+        <p class="bajada">Comprueba qué ocurre en la red al abrir una página, intercambiar mensajes y transmitir video.</p>
+        <a class="boton" href="modulos/navegacion/index.html#http">Probar HTTP</a>
+      </div>
+      <figure class="diagrama">
+        <figcaption>Intercambio HTTP</figcaption>
+        <div class="flujo">
+          <span class="nodo nodo-chrome">Chrome</span>
+          <div class="canales">
+            <span class="canal canal-ida">Solicitud</span>
+            <span class="canal canal-vuelta">Respuesta</span>
+          </div>
+          <span class="nodo nodo-servidor">Servidor</span>
+        </div>
+      </figure>
     </section>
     <section class="modulos" aria-labelledby="titulo-modulos">
       <h2 id="titulo-modulos">Módulos de verificación</h2>
       <div class="cuadricula">
-        <a class="tarjeta" href="modulos/navegacion/">
+        <a class="tarjeta" href="modulos/navegacion/index.html">
           <h3>Navegación web</h3>
           <p>Inspecciona una solicitud, la resolución del dominio y la conexión segura.</p>
-          <span class="protocolos">HTTP · DNS · TLS</span>
+          <span class="protocolos"><span>HTTP</span><span>DNS</span><span>TLS</span></span>
         </a>
-        <a class="tarjeta" href="modulos/transporte/">
+        <a class="tarjeta" href="modulos/transporte/index.html">
           <h3>Transporte</h3>
           <p>Identifica cómo se establece una conexión y cómo se transportan sus datos.</p>
-          <span class="protocolos">TCP · UDP · QUIC</span>
+          <span class="protocolos"><span>TCP</span><span>UDP</span><span>QUIC</span></span>
         </a>
-        <a class="tarjeta" href="modulos/direccionamiento/">
+        <a class="tarjeta" href="modulos/direccionamiento/index.html">
           <h3>Direccionamiento</h3>
           <p>Compara las dos familias IP y observa la resolución de direcciones en la red local.</p>
-          <span class="protocolos">IPv4 · IPv6 · ARP</span>
+          <span class="protocolos"><span>IPv4</span><span>IPv6</span><span>ARP</span></span>
         </a>
-        <a class="tarjeta" href="modulos/mensajeria/">
+        <a class="tarjeta" href="modulos/mensajeria/index.html">
           <h3>Mensajería</h3>
           <p>Sigue el intercambio de mensajes y el transporte de un canal de datos.</p>
-          <span class="protocolos">WebSocket · DTLS · SCTP</span>
+          <span class="protocolos"><span>WebSocket</span><span>DTLS</span><span>SCTP</span></span>
         </a>
-        <a class="tarjeta" href="modulos/video/">
+        <a class="tarjeta" href="modulos/video/index.html">
           <h3>Video en tiempo real</h3>
           <p>Examina la conexión entre pares, la transmisión y los informes de recepción.</p>
-          <span class="protocolos">STUN · RTP · RTCP</span>
+          <span class="protocolos"><span>STUN</span><span>RTP</span><span>RTCP</span></span>
         </a>
       </div>
     </section>

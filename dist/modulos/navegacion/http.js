@@ -2,10 +2,15 @@ const boton = document.querySelector('#solicitar');
 const resultado = document.querySelector('#resultado');
 
 boton.addEventListener('click', async () => {
+  const url = new URL('prueba-http.txt', document.baseURI);
+  if (url.protocol === 'file:') {
+    resultado.textContent = 'Para enviar la solicitud, inicia el servidor y abre http://127.0.0.1:8765/.';
+    return;
+  }
+
   boton.disabled = true;
   resultado.textContent = 'Enviando solicitud…';
 
-  const url = new URL('prueba-http.txt', document.baseURI);
   url.searchParams.set('prueba', String(Date.now()));
   const inicio = performance.now();
 

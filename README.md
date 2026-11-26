@@ -12,6 +12,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 Abre [el laboratorio](http://127.0.0.1:8765/) en Chrome. En Windows, usa `py -3` en lugar de `python3` si corresponde. Cada módulo también tiene su propia URL en `/modulos/`. El servidor solo comparte la carpeta de la web y escucha en este equipo.
 
+Para recorrer el diseño desde los archivos, abre `dist/index.html`. Para ejecutar la solicitud del piloto HTTP, entra por el servidor local.
+
 ## Trabajar en equipo
 
 - [Plan, reparto de desarrollo e informe, y criterios de entrega](docs/PLAN.md)
