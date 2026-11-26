@@ -19,6 +19,10 @@
       <h1>Mensajería</h1>
       <p>Examina un intercambio WebSocket y el transporte de un canal de datos WebRTC.</p>
     </header>
+    <aside class="preparacion" aria-labelledby="titulo-preparacion">
+      <h2 id="titulo-preparacion">Dos formas de enviar un mensaje</h2>
+      <p>Para WebSocket, inicia el servidor de eco y envía el mensaje de abajo. Para DTLS y SCTP, prepara una segunda prueba con dos pares WebRTC y un canal de datos.</p>
+    </aside>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#websocket">WebSocket</a>
       <a href="#dtls">DTLS</a>
@@ -27,6 +31,12 @@
     <section class="prueba" id="websocket">
       <h2>WebSocket</h2>
       <p>Abre Red en DevTools y envía un mensaje. El servidor local devolverá el mismo texto por WebSocket.</p>
+      <details class="instrucciones">
+        <summary>Comandos para iniciar el servidor de eco</summary>
+        <pre><code>npm --prefix servidores/mensajeria ci
+npm --prefix servidores/mensajeria start</code></pre>
+        <p>Ejecuta estos comandos desde la raíz del proyecto, con el servidor de la web ya abierto en otra terminal.</p>
+      </details>
       <form class="formulario-eco" id="formulario-eco">
         <label for="mensaje-eco">Mensaje de prueba</label>
         <div>

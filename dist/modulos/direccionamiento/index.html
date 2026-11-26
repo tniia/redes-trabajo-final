@@ -18,6 +18,10 @@
       <h1>Direccionamiento</h1>
       <p>Compara las direcciones IP y observa cómo la red local identifica al siguiente equipo.</p>
     </header>
+    <aside class="preparacion" aria-labelledby="titulo-preparacion">
+      <h2 id="titulo-preparacion">Elige la interfaz antes de capturar</h2>
+      <p>Para comparar IPv4 e IPv6 usa <strong>loopback</strong>. Para ARP, captura en Wi-Fi o Ethernet al abrir un equipo de la misma red local.</p>
+    </aside>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#ipv4">IPv4</a>
       <a href="#ipv6">IPv6</a>
@@ -25,7 +29,8 @@
     </nav>
     <section class="prueba" id="ipv4">
       <h2>IPv4</h2>
-      <p>Abre http://127.0.0.1:8765/ y captura en loopback.</p>
+      <p>Con la captura de loopback ya iniciada, accede al servidor IPv4.</p>
+      <a class="boton" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">Abrir en IPv4</a>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -39,7 +44,9 @@
     </section>
     <section class="prueba" id="ipv6">
       <h2>IPv6</h2>
-      <p>Ejecuta el servidor de prueba en ::1 y visita http://[::1]:8766/.</p>
+      <p>Desde la raíz del proyecto, inicia el servidor IPv6 en otra terminal. Mantén la captura de loopback abierta.</p>
+      <pre><code>python3 -m http.server 8766 --bind ::1 --directory dist</code></pre>
+      <a class="boton" href="http://[::1]:8766/" target="_blank" rel="noopener">Abrir en IPv6</a>
       <dl>
         <div>
           <dt>Dónde observar</dt>

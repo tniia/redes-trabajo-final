@@ -18,6 +18,10 @@
       <h1>Video en tiempo real</h1>
       <p>Observa la negociación entre dos pares WebRTC, sus medios y los informes de recepción.</p>
     </header>
+    <aside class="preparacion" aria-labelledby="titulo-preparacion">
+      <h2 id="titulo-preparacion">Una sesión de video, tres evidencias</h2>
+      <p>Prepara dos pares WebRTC para tu módulo. Puedes generar el video desde un canvas para repetir la prueba sin depender de una cámara.</p>
+    </aside>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#stun">STUN</a>
       <a href="#rtp">RTP</a>
@@ -39,7 +43,7 @@
     </section>
     <section class="prueba" id="rtp">
       <h2>RTP</h2>
-      <p>Envía unos segundos de video de prueba entre los pares.</p>
+      <p>Transmite unos segundos de video de prueba. Toma dos lecturas de <code>getStats()</code> y compara el contador de paquetes del mismo flujo.</p>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -53,7 +57,7 @@
     </section>
     <section class="prueba" id="rtcp">
       <h2>RTCP</h2>
-      <p>Espera hasta que aparezcan las estadísticas remotas vinculadas al flujo de video.</p>
+      <p>Deja correr la transmisión hasta que aparezcan estadísticas de recepción remota. Registra qué dato del informe corresponde al flujo de la prueba RTP.</p>
       <dl>
         <div>
           <dt>Dónde observar</dt>

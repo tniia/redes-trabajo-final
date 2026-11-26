@@ -18,6 +18,10 @@
       <h1>Transporte</h1>
       <p>Identifica los protocolos que llevan las solicitudes entre el navegador y el servidor.</p>
     </header>
+    <aside class="preparacion" aria-labelledby="titulo-preparacion">
+      <h2 id="titulo-preparacion">Dos conexiones para comparar</h2>
+      <p>Usa <strong>loopback</strong> para capturar TCP en el laboratorio. Para UDP y QUIC, captura en la interfaz activa al abrir un destino que negocie HTTP/3.</p>
+    </aside>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#tcp">TCP</a>
       <a href="#udp">UDP</a>
@@ -25,7 +29,8 @@
     </nav>
     <section class="prueba" id="tcp">
       <h2>TCP</h2>
-      <p>Inicia una captura de loopback y abre el laboratorio en una conexión nueva.</p>
+      <p>Inicia la captura antes de abrir el recurso de prueba. Hazlo desde una sesión de Chrome que no tenga abierta una conexión al puerto <code>8765</code>.</p>
+      <a class="boton" href="prueba-tcp.txt" target="_blank" rel="noopener">Abrir recurso local</a>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -39,7 +44,7 @@
     </section>
     <section class="prueba" id="udp">
       <h2>UDP</h2>
-      <p>Visita un sitio de prueba que negocie HTTP/3 y captura su tráfico.</p>
+      <p>En la conexión HTTP/3, identifica el datagrama UDP y anota sus puertos. Puedes reutilizar la captura de la prueba QUIC.</p>
       <dl>
         <div>
           <dt>Dónde observar</dt>

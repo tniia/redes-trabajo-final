@@ -20,8 +20,8 @@ La persona 4 y la persona 5 pueden partir de las [demos de WebRTC](https://webrt
 
 | Fecha | Hito | Comprobación |
 |---|---|---|
-| 23–24 nov. | Acordar integrantes, confirmar el criterio del docente y ejecutar el piloto HTTP | Repetir la evidencia piloto y probar temprano IPv6, ARP, QUIC y WebRTC en los equipos que se usarán. |
-| 25–29 nov. | Completar módulos y primeras capturas | Cada integrante sube cambios y tres registros. Revisión cruzada circular: 1 revisa a 2, 2 a 3, 3 a 4, 4 a 5 y 5 a 1. |
+| 26–27 nov. | Confirmar responsables y accesos, consultar al docente y obtener una primera evidencia por módulo | Repetir la evidencia piloto y probar temprano IPv6, ARP, QUIC y WebRTC en los equipos que se usarán. |
+| 28–29 nov. | Completar módulos y capturas | Cada integrante sube cambios y tres registros. Revisión cruzada circular: 1 revisa a 2, 2 a 3, 3 a 4, 4 a 5 y 5 a 1. |
 | 30 nov.–2 dic. | Integrar web, evidencias e informe | Verificar enlaces, ejecutar desde una copia limpia y resolver pruebas inconclusas o repetidas. |
 | 3 dic. | Ensayar y congelar la entrega | Los cinco ensayan su parte. Revisar informe, código y presentación. |
 | 4 dic. | Entregar el informe escrito | Guardar el informe en el formato que indique el docente y tener listos los otros dos entregables. |
@@ -43,5 +43,5 @@ El PDF lista HTTP, DNS, FTP y «SMPTP» como ejemplos. Conviene confirmar si el 
 1. Lee tu fila aquí y las tres fichas de tu módulo en [la guía técnica](VERIFICACION.md).
 2. Crea tu rama y limita tus cambios a tu carpeta de módulo y a tu carpeta de evidencias. Para el eco de Mensajería, trabaja en `servidores/mensajeria/`. Acuerda por separado cualquier cambio común.
 3. Ejecuta las pruebas en Chrome. Completa las tres filas de tu CSV y guarda las evidencias con nombres que permitan encontrarlas. Redacta tu aporte en el informe existente.
-4. Comprueba que otra persona puede abrir el módulo y repetir la prueba con tus instrucciones. Haz un commit descriptivo y solicita revisión cuando se habilite el repositorio compartido.
-5. El cambio se considera listo cuando cada prueba explica qué se hizo, qué dato respalda el resultado y qué parte intervino. Una prueba inconclusa requiere repetición o sustitución antes del cierre.
+4. Comprueba que otra persona puede abrir el módulo y repetir la prueba con tus instrucciones. Haz un commit descriptivo y abre un pull request a `main` para la revisión cruzada.
+5. El cambio se considera listo cuando otra persona puede reproducir las tres pruebas. En el pull request, resume qué puede ejecutar el profesor, enlaza tus evidencias y señala tu aporte al informe. Una prueba inconclusa requiere repetición o sustitución antes del cierre.

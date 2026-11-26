@@ -428,3 +428,38 @@ h1 {
   outline: 3px solid #2670d8;
   outline-offset: 3px;
 }
+
+.descripcion-modulos {
+  margin: -.4rem 0 1rem;
+  color: var(--secundario);
+}
+
+.preparacion {
+  margin-bottom: .85rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--borde);
+  border-left: .25rem solid var(--azul);
+  border-radius: .5rem;
+  background: #fff;
+}
+
+.preparacion h2 { margin: 0; font-size: 1rem; }
+.preparacion p { margin: .35rem 0 0; color: var(--secundario); }
+
+.instrucciones {
+  margin-bottom: 1rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--borde);
+  border-radius: .4rem;
+  background: #f1f5fa;
+}
+
+.instrucciones summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.instrucciones summary:focus-visible {
+  outline: 3px solid #2670d8;
+  outline-offset: 4px;
+}
