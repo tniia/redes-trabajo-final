@@ -1,4 +1,4 @@
-# Laboratorio de protocolos en Chrome
+# Verificación de protocolos de red en Chrome
 
 Trabajo final de Redes y Comunicación de Datos, 2026B. La aplicación genera tráfico reproducible en Chrome y guía las pruebas que se observan con DevTools, los diagnósticos del navegador o Wireshark. La pregunta del proyecto es qué protocolos podemos observar al navegar, intercambiar mensajes y transmitir video.
 
@@ -10,7 +10,7 @@ Desde la raíz del repositorio, en una terminal con Python 3:
 python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Abre [el laboratorio](http://127.0.0.1:8765/) en Chrome. En Windows, usa `py -3` en lugar de `python3` si corresponde. Cada módulo también tiene su propia URL en `/modulos/`. El servidor solo comparte la carpeta de la web y escucha en este equipo.
+Abre [la web del proyecto](http://127.0.0.1:8765/) en Chrome. En Windows, usa `py -3` en lugar de `python3` si corresponde. Cada módulo también tiene su propia URL en `/modulos/`. El servidor solo comparte la carpeta de la web y escucha en este equipo.
 
 Para recorrer el diseño desde los archivos, abre `dist/index.html`. Para ejecutar la solicitud del piloto HTTP, entra por el servidor local.
 

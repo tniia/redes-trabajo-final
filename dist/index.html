@@ -3,27 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Laboratorio de verificación de protocolos de red en Chrome.">
+  <meta name="description" content="Trabajo final de Redes y Comunicación de Datos sobre la verificación de protocolos en Chrome.">
   <link rel="stylesheet" href="assets/laboratorio.css">
-  <title>Laboratorio de protocolos en Chrome</title>
+  <title>Verificación de protocolos en Chrome | Trabajo final</title>
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor marca">
-      <a class="identidad" href="index.html">Laboratorio de redes</a>
+      <a class="identidad" href="index.html">Protocolos en Chrome</a>
       <span>RyCD · 2026B</span>
     </div>
   </header>
   <main class="contenedor">
     <section class="intro" aria-labelledby="titulo">
       <div class="intro-texto">
-        <p class="etiqueta">Prácticas en Chrome</p>
-        <h1 id="titulo">Protocolos de red <span>en el navegador</span></h1>
-        <p class="bajada">Verifica en Chrome qué protocolos intervienen al abrir una página, intercambiar mensajes y transmitir video.</p>
-        <a class="boton" href="modulos/navegacion/index.html#http">Probar HTTP</a>
+        <p class="etiqueta">Trabajo final · Redes y Comunicación de Datos</p>
+        <h1 id="titulo">Verificación de <span>protocolos de red</span></h1>
+        <p class="bajada">Estudiamos 15 protocolos en Chrome mediante pruebas de navegación, mensajería y video en tiempo real.</p>
+        <div class="acciones-intro">
+          <a class="boton" href="modulos/navegacion/index.html#http">Ver demostración HTTP</a>
+          <a class="enlace-intro" href="#metodo">Cómo los verificamos</a>
+        </div>
       </div>
       <figure class="diagrama">
-        <figcaption>Intercambio HTTP</figcaption>
+        <figcaption>Ejemplo de una solicitud HTTP</figcaption>
         <div class="flujo">
           <span class="nodo nodo-chrome">Chrome</span>
           <div class="canales">
@@ -36,7 +39,7 @@
     </section>
     <section class="modulos" aria-labelledby="titulo-modulos">
       <h2 id="titulo-modulos">Módulos de verificación</h2>
-      <p class="descripcion-modulos">Elige un módulo, ejecuta la prueba indicada y guarda el dato que demuestra el protocolo.</p>
+      <p class="descripcion-modulos">Cada módulo reúne tres protocolos y explica dónde observarlos.</p>
       <div class="cuadricula">
         <a class="tarjeta" href="modulos/navegacion/index.html">
           <h3>Navegación web</h3>
@@ -64,6 +67,24 @@
           <span class="protocolos"><span>STUN</span><span>RTP</span><span>RTCP</span></span>
         </a>
       </div>
+    </section>
+    <section class="metodo" id="metodo" aria-labelledby="titulo-metodo">
+      <h2 id="titulo-metodo">Cómo verificamos un protocolo</h2>
+      <dl class="pasos">
+        <div>
+          <dt>Ejecutar la prueba</dt>
+          <dd>Hacemos una acción en Chrome que produzca el tráfico que queremos observar.</dd>
+        </div>
+        <div>
+          <dt>Guardar la evidencia</dt>
+          <dd>Identificamos la solicitud, el paquete o la estadística que corresponde a esa acción.</dd>
+        </div>
+        <div>
+          <dt>Explicar el resultado</dt>
+          <dd>En el informe indicamos qué demuestra el dato y en qué condiciones lo vimos.</dd>
+        </div>
+      </dl>
+      <p class="ejemplo-metodo"><strong>Ejemplo con HTTP.</strong> El botón solicita un archivo. En DevTools, el método <code>GET</code> y la respuesta <code>200 OK</code> permiten comprobar que Chrome lo pidió y el servidor lo entregó.</p>
     </section>
   </main>
   <footer class="contenedor pie">Trabajo final de Redes y Comunicación de Datos</footer>

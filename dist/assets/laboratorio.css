@@ -97,7 +97,12 @@ h1 {
   text-wrap: balance;
 }
 
-.intro h1 span { color: var(--cian); }
+.intro h1 { font-size: clamp(2.1rem, 4.9vw, 4.25rem); }
+
+.intro h1 span {
+  display: block;
+  color: var(--cian);
+}
 
 .bajada {
   max-width: 44ch;
@@ -462,4 +467,74 @@ h1 {
 .instrucciones summary:focus-visible {
   outline: 3px solid #2670d8;
   outline-offset: 4px;
+}
+
+.acciones-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.05rem;
+  row-gap: .65rem;
+}
+
+.enlace-intro {
+  display: inline-block;
+  padding-block: .35rem;
+  color: #d7e9f5;
+  font-weight: 650;
+  text-underline-offset: .23em;
+}
+
+.enlace-intro:focus-visible { outline-color: var(--cian); }
+
+.metodo {
+  margin-block: 2.5rem;
+  padding: clamp(1.05rem, 4vw, 2rem);
+  border: 1px solid var(--borde);
+  border-radius: .85rem;
+  background: #fff;
+  scroll-margin-top: 1rem;
+}
+
+.metodo h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -.035em;
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+
+.pasos div {
+  padding-top: .7rem;
+  border-top: 2px solid #6eb4c8;
+}
+
+.pasos dt { font-weight: 750; }
+
+.pasos dd {
+  margin: .3rem 0 0;
+  color: var(--secundario);
+}
+
+.ejemplo-metodo {
+  margin: 1.15rem 0 0;
+  padding: .75rem .85rem;
+  border-radius: .4rem;
+  background: #eef5fc;
+}
+
+.ejemplo-metodo code {
+  padding: .08rem .2rem;
+  border-radius: .15rem;
+  background: #dceafa;
+  font-family: var(--mono);
+}
+
+@media (max-width: 42rem) {
+  .pasos { grid-template-columns: 1fr; }
 }

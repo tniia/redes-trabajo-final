@@ -6,15 +6,15 @@
 
 Los roles quedan numerados hasta confirmar nombres y códigos. Cada persona modifica su carpeta en `dist/modulos/` y su carpeta en `evidencias/`. Cada rama parte de `main` y puede ejecutarse con el mismo servidor. Una prueba externa usa su propio destino y una demo WebRTC establece sus propios pares. Las revisiones cruzadas empiezan al tener un borrador que se pueda repetir.
 
-| Rol y rama sugerida | Módulo y desarrollo | Parte del informe | Exposición |
+| Rol y rama | Pruebas y dificultad estimada | Responsabilidad de integración | Exposición |
 |---|---|---|---|
-| 1 · `modulo/navegacion` | `navegacion`. HTTP, DNS y TLS. Completar la prueba base y guiar la inspección de DNS y TLS. Coordina la portada de la web. | Carátula e introducción. Redacta el resumen al cierre. | Presenta la pregunta, el navegador y la prueba HTTP. |
-| 2 · `modulo/transporte` | `transporte`. TCP, UDP y QUIC. Preparar una conexión nueva al servidor local y un destino que negocie HTTP/3. Guiar la identificación del flujo y sus paquetes. | Entorno y metodología. Recoge las versiones y configuraciones de cada responsable. | Muestra cómo identificar TCP y QUIC sobre UDP. |
-| 3 · `modulo/direccionamiento` | `direccionamiento`. IPv4, IPv6 y ARP. Preparar accesos por ambas familias y una captura en la red local que permita correlacionar ARP. | Integra la matriz de resultados y los anexos con los aportes de los cinco. | Explica los paquetes IP y qué papel cumple ARP en el equipo. |
-| 4 · `modulo/mensajeria` | `mensajeria`. WebSocket, DTLS y SCTP. Verificar el eco WebSocket incluido y preparar un canal de datos entre dos pares WebRTC. | Reúne la explicación del código. Cada responsable aporta su propio archivo de entrada y el funcionamiento de su prueba. | Envía un mensaje y explica las evidencias del canal de datos. |
-| 5 · `modulo/video` | `video`. STUN, RTP y RTCP. Usar dos pares WebRTC con video de prueba y generar estadísticas de medios. Probar STUN con un servidor permitido o las comprobaciones ICE entre los pares. | Importancia de los temas de redes y conclusiones. Integra una conclusión sustentada de cada persona. | Explica la diferencia entre el flujo de medios y sus informes de control. |
+| 1 · `modulo/navegacion` | **Inicial.** HTTP, DNS y TLS. La demo HTTP ya está lista. Faltan las pruebas de resolución y conexión segura. | Coordina la portada, redacta carátula e introducción y reúne las diapositivas que entrega cada integrante. | Presenta el objetivo y demuestra HTTP. |
+| 2 · `modulo/transporte` | **Intermedia.** TCP, UDP y QUIC. Usa el recurso TCP local y una conexión que negocie HTTP/3. | Redacta entorno y metodología. Prueba desde una copia limpia que el procedimiento de ejecución se puede seguir. | Compara TCP con QUIC sobre UDP. |
+| 3 · `modulo/direccionamiento` | **Intermedia.** IPv4, IPv6 y ARP. Los dos accesos IP están listos. ARP requiere una captura en la red local. | Reúne la tabla de resultados, los anexos y las conclusiones breves de cada integrante. | Compara los encabezados IP y explica qué papel cumple ARP. |
+| 4 · `modulo/mensajeria` | **Intermedia-alta.** WebSocket, DTLS y SCTP. El eco WebSocket está listo. Queda preparar un canal de datos WebRTC para comprobar DTLS y SCTP. | Integra la explicación del código a partir de los archivos y párrafos que aporta cada responsable. | Envía un mensaje y explica qué muestra el transporte del canal de datos. |
+| 5 · `modulo/video` | **Alta.** STUN, RTP y RTCP. Prepara una sesión WebRTC con video de prueba y recoge las evidencias de conectividad, medios y control. | Redacta su aporte sobre los medios en tiempo real. Los demás aportan sus propios párrafos sobre la importancia de los conceptos de redes. | Explica qué demuestra cada dato de la sesión de video. |
 
-La persona 4 y la persona 5 pueden partir de las [demos de WebRTC](https://webrtc.github.io/samples/) de canal de datos y estadísticas de video, respectivamente. Si incorporan código externo, registren su licencia y fuente. La integración consiste en enlazar módulos y revisar evidencias. Cada responsable conserva su propia parte.
+Cada integrante entrega sus tres evidencias, una conclusión breve y una diapositiva de su módulo. Video concentra la mayor carga de implementación. Mensajería y Video pueden partir de las [demos oficiales de WebRTC](https://webrtc.github.io/samples/) y ejecutar sus pruebas por separado. Si incorporan código externo, registren la fuente y la licencia. La dificultad de QUIC y ARP depende de la red de prueba.
 
 ## Fechas internas propuestas
 
@@ -41,7 +41,7 @@ El PDF lista HTTP, DNS, FTP y «SMPTP» como ejemplos. Conviene confirmar si el 
 ## Para cada integrante o su agente
 
 1. Lee tu fila aquí y las tres fichas de tu módulo en [la guía técnica](VERIFICACION.md).
-2. Crea tu rama y limita tus cambios a tu carpeta de módulo y a tu carpeta de evidencias. Para el eco de Mensajería, trabaja en `servidores/mensajeria/`. Acuerda por separado cualquier cambio común.
+2. Usa la rama de tu módulo en GitHub y limita tus cambios a tu carpeta de módulo y a tu carpeta de evidencias. Para el eco de Mensajería, trabaja en `servidores/mensajeria/`. Acuerda por separado cualquier cambio común.
 3. Ejecuta las pruebas en Chrome. Completa las tres filas de tu CSV y guarda las evidencias con nombres que permitan encontrarlas. Redacta tu aporte en el informe existente.
 4. Comprueba que otra persona puede abrir el módulo y repetir la prueba con tus instrucciones. Haz un commit descriptivo y abre un pull request a `main` para la revisión cruzada.
 5. El cambio se considera listo cuando otra persona puede reproducir las tres pruebas. En el pull request, resume qué puede ejecutar el profesor, enlaza tus evidencias y señala tu aporte al informe. Una prueba inconclusa requiere repetición o sustitución antes del cierre.
