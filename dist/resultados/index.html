@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/laboratorio.css">
+  <title>Resultados de las pruebas | Protocolos en Chrome</title>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca">
+      <a class="identidad" href="../index.html">Protocolos en Chrome</a>
+      <a class="enlace-cabecera" href="../guia/index.html">Funcionamiento</a>
+    </div>
+  </header>
+  <main class="contenedor guia">
+    <header class="encabezado-modulo">
+      <h1>Resultados de las pruebas</h1>
+      <p>Observaciones registradas el 26 de noviembre de 2026 con Chrome 156. Cada resultado enlaza a su procedimiento.</p>
+    </header>
+    <section class="metodo" aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">15 protocolos observados y 3 pendientes</h2>
+      <table class="tabla-resultados">
+        <thead><tr><th scope="col">Protocolo</th><th scope="col">Resultado</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="../modulos/navegacion/index.html#http">HTTP</a></th><td>GET y respuesta 200 OK (http/1.0).<small>Chrome DevTools Protocol</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/navegacion/index.html#dns">DNS</a></th><td>Consulta A y respuesta para www.rfc-editor.org con ID 36996.<small>Chrome NetLog y captura de los datagramas DNS del dominio de prueba</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/navegacion/index.html#tls">TLS</a></th><td>Chrome registró TLS 1.3 en la conexión HTTPS.<small>Chrome DevTools Protocol</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/transporte/index.html#tcp">TCP</a></th><td>SYN, SYN/ACK y ACK identificados en la misma conexión al servidor local.<small>Captura AF_PACKET en loopback con filtro de puertos del proyecto</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/transporte/index.html#udp">UDP</a></th><td>Chrome identificó UDP en el par ICE seleccionado de la transmisión WebRTC.<small>RTCPeerConnection.getStats() en Chrome</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/transporte/index.html#quic">QUIC</a></th><td>Chrome negoció h3 (HTTP/3 sobre QUIC) con el sitio de prueba.<small>Chrome DevTools Protocol</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/direccionamiento/index.html#ipv4">IPv4</a></th><td>Cabecera IPv4 observada en loopback con destino 127.0.0.1.<small>Captura AF_PACKET en loopback con filtro de puertos del proyecto</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/direccionamiento/index.html#ipv6">IPv6</a></th><td>Cabecera IPv6 observada en loopback con destino ::1.<small>Captura AF_PACKET en loopback con filtro de puertos del proyecto</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/direccionamiento/index.html#arp">ARP</a></th><td>Solicitud y respuesta ARP en una red local de prueba, seguidas de un acceso HTTP de Chrome.<small>Captura AF_PACKET en una red puente privada de Docker</small></td></tr>
+          <tr class="resultado-pendiente"><th scope="row"><a href="../modulos/direccionamiento/index.html#icmpv6">ICMPv6</a></th><td><strong>Pendiente.</strong> Falta capturar el intercambio de descubrimiento de vecinos en una red IPv6.</td></tr>
+          <tr><th scope="row"><a href="../modulos/mensajeria/index.html#websocket">WebSocket</a></th><td>Estado 101. El servidor devolvió el mismo mensaje.<small>Chrome DevTools Protocol</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/mensajeria/index.html#dtls">DTLS</a></th><td>DTLS: connected en el transporte del canal WebRTC.<small>API WebRTC de Chrome</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/mensajeria/index.html#sctp">SCTP</a></th><td>Estado connected, atributo a=sctp-port:5000 y recepción del mensaje.<small>API WebRTC de Chrome</small></td></tr>
+          <tr class="resultado-pendiente"><th scope="row"><a href="../modulos/mensajeria/index.html#ice">ICE</a></th><td><strong>Pendiente.</strong> Falta registrar el par de candidatos seleccionado por Chrome.</td></tr>
+          <tr><th scope="row"><a href="../modulos/video/index.html#stun">STUN</a></th><td>4 solicitudes y 4 respuestas en el par ICE seleccionado.<small>RTCPeerConnection.getStats() en Chrome</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/video/index.html#rtp">RTP</a></th><td>El flujo de video envió 10 paquetes más entre dos lecturas del mismo SSRC.<small>RTCPeerConnection.getStats() en Chrome</small></td></tr>
+          <tr><th scope="row"><a href="../modulos/video/index.html#rtcp">RTCP</a></th><td>Informe remoto del mismo SSRC con RTT de 1.0 ms.<small>RTCPeerConnection.getStats() en Chrome</small></td></tr>
+          <tr class="resultado-pendiente"><th scope="row"><a href="../modulos/video/index.html#turn">TURN</a></th><td><strong>Pendiente.</strong> Falta hacer la prueba con un servidor de retransmisión.</td></tr>
+        </tbody>
+      </table>
+      <p class="ejemplo-metodo"><strong>Alcance de ARP.</strong> El intercambio lo realizó el sistema operativo en la red local al abrir el sitio de prueba desde Chrome.</p>
+    </section>
+  </main>
+</body>
+</html>

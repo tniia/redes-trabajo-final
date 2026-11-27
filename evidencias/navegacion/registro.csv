@@ -1,4 +1,4 @@
 protocolo,fecha,chrome_version,sistema,accion,herramienta,evidencia,estado,resultado
-HTTP,,,,,,,pendiente,
-DNS,,,,,,,pendiente,
-TLS,,,,,,,pendiente,
+HTTP,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Pulsar Solicitar archivo en Navegación.,Chrome DevTools Protocol,http-chrome.json,observado,GET y respuesta 200 OK (http/1.0).
+DNS,2026-11-26,Google Chrome 156.0.8078.79,Linux 7.2.11-arch1-1,Abrir https://www.rfc-editor.org/ en un perfil nuevo de Chrome.,Chrome NetLog y captura de los datagramas DNS del dominio de prueba,dns-chrome.json,observado,Consulta A y respuesta para www.rfc-editor.org con ID 36996.
+TLS,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Abrir https://example.com/ en una sesión nueva.,Chrome DevTools Protocol,tls-chrome.json,observado,Chrome registró TLS 1.3 en la conexión HTTPS.

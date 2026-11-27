@@ -6,12 +6,13 @@
   <link rel="stylesheet" href="../../assets/laboratorio.css">
   <title>Mensajería | Protocolos en Chrome</title>
   <script src="websocket.js" defer></script>
+  <script src="canal.js" type="module"></script>
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="../../index.html">Protocolos en Chrome</a>
-      <span>RyCD · 2026B</span>
+      <a class="enlace-cabecera" href="../../guia/index.html">Funcionamiento de la web</a>
     </div>
   </header>
   <main class="contenedor modulo">
@@ -21,22 +22,18 @@
     </header>
     <aside class="preparacion" aria-labelledby="titulo-preparacion">
       <h2 id="titulo-preparacion">Dos formas de enviar un mensaje</h2>
-      <p>Para WebSocket, inicia el servidor de eco y envía el mensaje de abajo. Para DTLS y SCTP, prepara una segunda prueba con dos pares WebRTC y un canal de datos.</p>
+      <p>El eco WebSocket conecta Chrome con un servidor. La prueba WebRTC conecta dos pares en Chrome. En ese segundo caso, ICE selecciona la ruta, DTLS protege el canal y SCTP transporta el mensaje.</p>
     </aside>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#websocket">WebSocket</a>
       <a href="#dtls">DTLS</a>
       <a href="#sctp">SCTP</a>
+      <a href="#ice">ICE</a>
     </nav>
     <section class="prueba" id="websocket">
       <h2>WebSocket</h2>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Mantiene una conexión en la que navegador y servidor pueden enviarse mensajes en ambos sentidos.</p>
       <p>Abre Red en DevTools y envía un mensaje. El servidor local devolverá el mismo texto por WebSocket.</p>
-      <details class="instrucciones">
-        <summary>Comandos para iniciar el servidor de eco</summary>
-        <pre><code>npm --prefix servidores/mensajeria ci
-npm --prefix servidores/mensajeria start</code></pre>
-        <p>Ejecuta estos comandos desde la raíz del proyecto, con el servidor de la web ya abierto en otra terminal.</p>
-      </details>
       <form class="formulario-eco" id="formulario-eco">
         <label for="mensaje-eco">Mensaje de prueba</label>
         <div>
@@ -45,6 +42,14 @@ npm --prefix servidores/mensajeria start</code></pre>
         </div>
       </form>
       <pre id="resultado-eco" role="status" aria-live="polite">El resultado se mostrará aquí.</pre>
+      <details class="pasos-prueba">
+        <summary>Capturar la conexión y los dos mensajes</summary>
+        <ol>
+          <li>Con el servidor de eco iniciado, abre <strong>DevTools → Red → WS</strong>.</li>
+          <li>Envía un texto, selecciona <code>/eco</code> y guarda <strong>Headers</strong> con el estado <code>101</code>.</li>
+          <li>En <strong>Messages</strong>, guarda el mensaje enviado y el texto devuelto.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -58,7 +63,17 @@ npm --prefix servidores/mensajeria start</code></pre>
     </section>
     <section class="prueba" id="dtls">
       <h2>DTLS</h2>
-      <p>Establece un canal de datos entre dos pares WebRTC.</p>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Cifra y autentica los datos transportados sobre datagramas. WebRTC lo usa para proteger el canal de datos.</p>
+      <p>Abre un canal de datos entre dos pares en esta pestaña. La misma prueba muestra el estado de SCTP en la ficha de abajo.</p>
+      <button id="probar-canal" class="boton" type="button">Probar canal WebRTC</button>
+      <pre id="estado-dtls" role="status">La prueba aún no ha comenzado.</pre>
+      <details class="pasos-prueba">
+        <summary>Observar el transporte del canal de datos</summary>
+        <ol>
+          <li>En una sesión WebRTC de prueba, espera a que se abra el canal de datos entre los dos pares.</li>
+          <li>Cuando abra el canal, muestra <code>pc.sctp.transport.state</code> o el campo <code>dtlsState</code> de las estadísticas. Guarda el estado de esa conexión.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -72,7 +87,16 @@ npm --prefix servidores/mensajeria start</code></pre>
     </section>
     <section class="prueba" id="sctp">
       <h2>SCTP</h2>
-      <p>Envía un mensaje en el canal de datos y revisa la negociación.</p>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Transporta mensajes entre los pares del canal de datos WebRTC.</p>
+      <p>El canal de datos envía un mensaje de prueba cuando se establece la conexión.</p>
+      <pre id="estado-sctp" role="status">Ejecuta la prueba del canal WebRTC para ver el resultado.</pre>
+      <details class="pasos-prueba">
+        <summary>Registrar el canal que entregó el mensaje</summary>
+        <ol>
+          <li>Usa el mismo canal de datos observado en la prueba DTLS. Envía un texto y verifica que el otro par lo recibe.</li>
+          <li>Guarda <code>pc.sctp.state</code>, el atributo <code>a=sctp-port</code> del SDP y el mensaje recibido.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -82,6 +106,17 @@ npm --prefix servidores/mensajeria start</code></pre>
           <dt>Evidencia esperada</dt>
           <dd>Estado SCTP, atributo a=sctp-port y entrega del mensaje.</dd>
         </div>
+      </dl>
+    </section>
+    <section class="prueba" id="ice">
+      <h2>ICE</h2>
+      <p class="estado-protocolo">Pendiente de verificación</p>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Prueba rutas posibles entre dos pares y selecciona una para enviar datos.</p>
+      <p>Abre <code>chrome://webrtc-internals/</code> antes de iniciar el canal de datos. Busca el par de candidatos seleccionado en las estadísticas.</p>
+      <a class="boton" href="#dtls">Abrir la demo WebRTC</a>
+      <dl>
+        <div><dt>Dónde observar</dt><dd>Diagnósticos WebRTC de Chrome.</dd></div>
+        <div><dt>Evidencia esperada</dt><dd>El identificador del par seleccionado, sus candidatos y la nominación si está disponible.</dd></div>
       </dl>
     </section>
   </main>

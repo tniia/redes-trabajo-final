@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-11-26",
+  "navegador": "Chrome/156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "protocolo": "RTP",
+  "herramienta": "RTCPeerConnection.getStats() en Chrome",
+  "accion": "Iniciar una transmisión WebRTC con video generado en la página.",
+  "lectura": "SSRC: 626739747\nPaquetes enviados: 36\nPaquetes desde la lectura anterior: 10"
+}

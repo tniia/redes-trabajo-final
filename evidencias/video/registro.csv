@@ -1,4 +1,5 @@
 protocolo,fecha,chrome_version,sistema,accion,herramienta,evidencia,estado,resultado
-STUN,,,,,,,pendiente,
-RTP,,,,,,,pendiente,
-RTCP,,,,,,,pendiente,
+STUN,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Iniciar una transmisión WebRTC con video generado en la página.,RTCPeerConnection.getStats() en Chrome,stun-chrome.json,observado,4 solicitudes y 4 respuestas en el par ICE seleccionado.
+RTP,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Iniciar una transmisión WebRTC con video generado en la página.,RTCPeerConnection.getStats() en Chrome,rtp-chrome.json,observado,El flujo de video envió 10 paquetes más entre dos lecturas del mismo SSRC.
+RTCP,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Iniciar una transmisión WebRTC con video generado en la página.,RTCPeerConnection.getStats() en Chrome,rtcp-chrome.json,observado,Informe remoto del mismo SSRC con RTT de 1.0 ms.
+TURN,,,,,,,pendiente,

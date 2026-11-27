@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-11-26",
+  "navegador": "Chrome/156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "herramienta": "Chrome DevTools Protocol",
+  "protocolo": "WebSocket",
+  "accion": "Pulsar Enviar mensaje en Mensajería.",
+  "url": "ws://127.0.0.1:8767/eco",
+  "respuestaDeApertura": {
+    "estado": 101,
+    "texto": "Switching Protocols"
+  },
+  "mensajes": {
+    "enviado": "Mensaje de prueba de Redes",
+    "recibido": "Mensaje de prueba de Redes"
+  }
+}

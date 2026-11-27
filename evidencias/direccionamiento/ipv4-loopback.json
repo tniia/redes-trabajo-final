@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-11-26",
+  "navegador": "Google Chrome 156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "herramienta": "Captura AF_PACKET en loopback con filtro de puertos del proyecto",
+  "protocolo": "IPv4",
+  "accion": "Abrir /modulos/transporte/prueba-tcp.txt en el servidor de puerto 8765 desde Chrome.",
+  "paquete": {
+    "version": 4,
+    "origen": "127.0.0.1",
+    "destino": "127.0.0.1",
+    "puerto_origen": 45002,
+    "puerto_destino": 8765,
+    "secuencia": 1093287708,
+    "confirmacion": 1685004282,
+    "banderas": [
+      "ACK"
+    ],
+    "solicitud": "GET /modulos/transporte/prueba-tcp.txt HTTP/1.1"
+  }
+}

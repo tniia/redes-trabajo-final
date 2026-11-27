@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/laboratorio.css">
+  <title>Funcionamiento de la aplicación | Protocolos en Chrome</title>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor marca">
+      <a class="identidad" href="../index.html">Protocolos en Chrome</a>
+      <a class="enlace-cabecera" href="../resultados/index.html">Resultados</a>
+    </div>
+  </header>
+  <main class="contenedor guia">
+    <header class="encabezado-modulo">
+      <h1>Funcionamiento de la aplicación</h1>
+      <p>Chrome realiza una prueba de red. La web muestra el resultado que puede leer el navegador y las fichas indican dónde observar el protocolo.</p>
+    </header>
+
+    <section class="metodo" aria-labelledby="demostraciones">
+      <h2 id="demostraciones">Demostraciones disponibles</h2>
+      <dl class="lista-modulos">
+        <div>
+          <dt><a href="../modulos/navegacion/index.html#http">HTTP</a></dt>
+          <dd><p><code>http.js</code> usa <code>fetch()</code> para solicitar un archivo al servidor local. La pantalla muestra el método, el estado HTTP y el tiempo de la solicitud. En DevTools se puede inspeccionar ese mismo intercambio.</p></dd>
+        </div>
+        <div>
+          <dt><a href="../modulos/mensajeria/index.html#websocket">WebSocket</a></dt>
+          <dd><p><code>websocket.js</code> abre una conexión con el servidor de eco, envía un mensaje y muestra el texto devuelto. DevTools permite ver el estado <code>101</code> y los dos mensajes de la conexión.</p></dd>
+        </div>
+        <div>
+          <dt><a href="../modulos/mensajeria/index.html#dtls">Canal WebRTC</a></dt>
+          <dd><p><code>canal.js</code> conecta dos pares en Chrome, envía un mensaje y muestra los estados de DTLS y SCTP.</p></dd>
+        </div>
+        <div>
+          <dt><a href="../modulos/video/index.html">Video WebRTC</a></dt>
+          <dd><p><code>sesion.js</code> transmite un patrón generado en la página. Lee las estadísticas de conectividad STUN, los paquetes RTP y los informes RTCP.</p></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="metodo" aria-labelledby="observacion">
+      <h2 id="observacion">Dónde se observa la evidencia</h2>
+      <p>Cada prueba vincula una acción con un dato de red. Por ejemplo, al solicitar un archivo se registra el método y el estado HTTP. Al transmitir video se comparan los paquetes enviados y los informes del receptor del mismo flujo.</p>
+      <dl class="pasos">
+        <div>
+          <dt>Chrome DevTools</dt>
+          <dd>Muestra solicitudes HTTP, conexiones seguras y mensajes WebSocket. NetLog aporta detalles de las pruebas de resolución de nombres.</dd>
+        </div>
+        <div>
+          <dt>Wireshark</dt>
+          <dd>Muestra los paquetes de la interfaz seleccionada. Las fichas indican qué campo comparar con la acción realizada en Chrome.</dd>
+        </div>
+        <div>
+          <dt>Estadísticas WebRTC</dt>
+          <dd>En una sesión activa, <code>getStats()</code> aporta datos de la conexión y de los medios. Se identifican por tipo e identificador del flujo.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="metodo" aria-labelledby="estructura">
+      <h2 id="estructura">Cómo está organizado el código</h2>
+      <dl class="lista-modulos">
+        <div>
+          <dt>Interfaz web</dt>
+          <dd><p><code>dist/index.html</code> abre los cinco módulos. Cada página en <code>dist/modulos/</code> reúne sus controles y el procedimiento para observar sus protocolos.</p></dd>
+        </div>
+        <div>
+          <dt>Conexión entre pares</dt>
+          <dd><p><code>dist/assets/pares.js</code> reúne e intercambia candidatos ICE y descripciones de sesión. Mensajería y Video crean sus propios pares.</p></dd>
+        </div>
+        <div>
+          <dt>Servidor HTTP</dt>
+          <dd><p><code>http.server</code> de Python entrega los archivos de <code>dist/</code> y responde a la solicitud del piloto HTTP.</p></dd>
+        </div>
+        <div>
+          <dt>Servidor de eco</dt>
+          <dd><p><code>servidores/mensajeria/servidor.js</code> mantiene la conexión WebSocket y devuelve el texto recibido.</p></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

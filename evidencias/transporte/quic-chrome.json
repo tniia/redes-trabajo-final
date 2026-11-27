@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-11-26",
+  "navegador": "Chrome/156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "protocolo": "QUIC",
+  "herramienta": "Chrome DevTools Protocol",
+  "accion": "Abrir la página de prueba HTTPS de Cloudflare y observar el protocolo negociado.",
+  "url": "https://www.cloudflare.com/cdn-cgi/trace",
+  "protocoloHttp": "h3",
+  "estadoHTTP": 200
+}

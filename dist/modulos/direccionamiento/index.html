@@ -10,7 +10,7 @@
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="../../index.html">Protocolos en Chrome</a>
-      <span>RyCD · 2026B</span>
+      <a class="enlace-cabecera" href="../../guia/index.html">Funcionamiento de la web</a>
     </div>
   </header>
   <main class="contenedor modulo">
@@ -19,18 +19,27 @@
       <p>Compara las direcciones IP y observa cómo la red local identifica al siguiente equipo.</p>
     </header>
     <aside class="preparacion" aria-labelledby="titulo-preparacion">
-      <h2 id="titulo-preparacion">Elige la interfaz antes de capturar</h2>
-      <p>Para comparar IPv4 e IPv6 usa <strong>loopback</strong>. Para ARP, captura en Wi-Fi o Ethernet al abrir un equipo de la misma red local.</p>
+      <h2 id="titulo-preparacion">Direcciones IP y vecinos en la red</h2>
+      <p>IPv4 e IPv6 identifican el origen y el destino de un paquete. Para llegar al vecino en la red local, IPv4 puede usar ARP e IPv6 usa mensajes de descubrimiento de vecinos transportados por ICMPv6. Las pruebas IP locales se capturan en <strong>loopback</strong>; para observar la red local se usa Wi-Fi o Ethernet.</p>
     </aside>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#ipv4">IPv4</a>
       <a href="#ipv6">IPv6</a>
       <a href="#arp">ARP</a>
+      <a href="#icmpv6">ICMPv6</a>
     </nav>
     <section class="prueba" id="ipv4">
       <h2>IPv4</h2>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Identifica origen y destino con direcciones de 32 bits para enviar paquetes entre redes.</p>
       <p>Con la captura de loopback ya iniciada, accede al servidor IPv4.</p>
       <a class="boton" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">Abrir en IPv4</a>
+      <details class="pasos-prueba">
+        <summary>Capturar una solicitud por IPv4</summary>
+        <ol>
+          <li>Inicia la captura en loopback y pulsa <strong>Abrir en IPv4</strong>.</li>
+          <li>Aplica <code>ip &amp;&amp; tcp.port == 8765</code>. Expande el encabezado IP y guarda versión, origen y destino.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -44,9 +53,17 @@
     </section>
     <section class="prueba" id="ipv6">
       <h2>IPv6</h2>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Identifica origen y destino con direcciones de 128 bits y su propio formato de cabecera.</p>
       <p>Desde la raíz del proyecto, inicia el servidor IPv6 en otra terminal. Mantén la captura de loopback abierta.</p>
       <pre><code>python3 -m http.server 8766 --bind ::1 --directory dist</code></pre>
       <a class="boton" href="http://[::1]:8766/" target="_blank" rel="noopener">Abrir en IPv6</a>
+      <details class="pasos-prueba">
+        <summary>Capturar una solicitud por IPv6</summary>
+        <ol>
+          <li>Ejecuta el comando indicado y pulsa <strong>Abrir en IPv6</strong> con la captura de loopback activa.</li>
+          <li>Aplica <code>ipv6 &amp;&amp; tcp.port == 8766</code> y guarda el encabezado con las direcciones de la conexión.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -60,7 +77,16 @@
     </section>
     <section class="prueba" id="arp">
       <h2>ARP</h2>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> En una red local, averigua qué dirección MAC corresponde a una dirección IPv4.</p>
       <p>Abre la URL de un equipo de práctica en la misma red y captura en la interfaz local.</p>
+      <details class="pasos-prueba">
+        <summary>Relacionar ARP con el acceso local</summary>
+        <ol>
+          <li>Captura en Wi-Fi o Ethernet. Desde Chrome entra por la dirección IPv4 de otro equipo de práctica del mismo segmento.</li>
+          <li>Busca su solicitud y respuesta con <code>arp</code> y relaciona la IP objetivo con la conexión HTTP posterior. Si ya estaba en caché, repite con otra dirección de prueba disponible.</li>
+          <li>Registra en el informe que el intercambio se observó en la interfaz de red del equipo.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -70,6 +96,16 @@
           <dt>Evidencia esperada</dt>
           <dd>Solicitud y respuesta ARP del equipo con el que Chrome se conecta.</dd>
         </div>
+      </dl>
+    </section>
+    <section class="prueba" id="icmpv6">
+      <h2>ICMPv6</h2>
+      <p class="estado-protocolo">Pendiente de verificación</p>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Transporta mensajes de control, diagnóstico y descubrimiento de vecinos en IPv6.</p>
+      <p>En una red de prueba, inicia una captura en la interfaz activa y abre desde Chrome un sitio servido por otro equipo IPv6 del mismo segmento.</p>
+      <dl>
+        <div><dt>Dónde observar</dt><dd>Wireshark · filtro <code>icmpv6</code>.</dd></div>
+        <div><dt>Evidencia esperada</dt><dd>Solicitud y anuncio de vecino correspondientes a la dirección del equipo. El intercambio ocurre en la red local.</dd></div>
       </dl>
     </section>
   </main>

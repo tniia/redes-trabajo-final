@@ -10,7 +10,7 @@
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="../../index.html">Protocolos en Chrome</a>
-      <span>RyCD · 2026B</span>
+      <a class="enlace-cabecera" href="../../guia/index.html">Funcionamiento de la web</a>
     </div>
   </header>
   <main class="contenedor modulo">
@@ -20,7 +20,7 @@
     </header>
     <aside class="preparacion" aria-labelledby="titulo-preparacion">
       <h2 id="titulo-preparacion">Dos conexiones para comparar</h2>
-      <p>Usa <strong>loopback</strong> para capturar TCP en el laboratorio. Para UDP y QUIC, captura en la interfaz activa al abrir un destino que negocie HTTP/3.</p>
+      <p>La primera prueba muestra cómo se abre una conexión TCP al servidor local. La segunda permite observar HTTP/3 sobre QUIC: Chrome identifica HTTP/3 y la captura permite identificar los datagramas UDP que usa QUIC.</p>
     </aside>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#tcp">TCP</a>
@@ -29,8 +29,17 @@
     </nav>
     <section class="prueba" id="tcp">
       <h2>TCP</h2>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Establece una conexión y entrega un flujo de bytes en orden.</p>
       <p>Inicia la captura antes de abrir el recurso de prueba. Hazlo desde una sesión de Chrome que no tenga abierta una conexión al puerto <code>8765</code>.</p>
       <a class="boton" href="prueba-tcp.txt" target="_blank" rel="noopener">Abrir recurso local</a>
+      <details class="pasos-prueba">
+        <summary>Identificar los tres paquetes</summary>
+        <ol>
+          <li>Selecciona loopback en Wireshark e inicia la captura antes del acceso al recurso.</li>
+          <li>Abre el recurso y aplica <code>tcp.port == 8765</code>. Localiza un flujo con <code>SYN</code>, <code>SYN/ACK</code> y <code>ACK</code>.</li>
+          <li>Guarda los números de paquete. Si el navegador reutilizó una conexión, inicia una sesión de prueba nueva y repite.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -44,7 +53,16 @@
     </section>
     <section class="prueba" id="udp">
       <h2>UDP</h2>
-      <p>En la conexión HTTP/3, identifica el datagrama UDP y anota sus puertos. Puedes reutilizar la captura de la prueba QUIC.</p>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Envía datagramas sin establecer una conexión ni garantizar la entrega.</p>
+      <p>Comprueba el transporte del candidato seleccionado en la <a href="../video/index.html#stun">demo WebRTC</a> o identifica el encabezado de un datagrama en la captura de HTTP/3.</p>
+      <details class="pasos-prueba">
+        <summary>Mostrar el encabezado UDP</summary>
+        <ol>
+          <li>En la demo WebRTC, inicia la transmisión y busca <strong>Transporte del candidato: udp</strong> en el par ICE que está recibiendo respuestas.</li>
+          <li>Para ver los encabezados en Wireshark, usa la captura de HTTP/3 y aplica <code>udp</code>.</li>
+          <li>Acota al mismo destino y registra los puertos de origen y destino de un datagrama de esa conexión.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -52,13 +70,22 @@
         </div>
         <div>
           <dt>Evidencia esperada</dt>
-          <dd>Encabezado UDP y puertos del flujo correspondiente.</dd>
+          <dd>Transporte UDP del par ICE seleccionado o encabezado UDP con los puertos del flujo.</dd>
         </div>
       </dl>
     </section>
     <section class="prueba" id="quic">
       <h2>QUIC</h2>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Transporta flujos cifrados sobre UDP. HTTP/3 usa QUIC para llevar las solicitudes web.</p>
       <p>Reúne la evidencia del mismo destino HTTPS en Chrome y en la captura.</p>
+      <details class="pasos-prueba">
+        <summary>Correlacionar Chrome con Wireshark</summary>
+        <ol>
+          <li>Abre DevTools → Red, activa <strong>Protocol</strong> e inicia Wireshark en la interfaz activa.</li>
+          <li>Visita un destino con HTTP/3. Si ves <code>h3</code>, registra la solicitud y busca los paquetes con el filtro <code>quic</code>.</li>
+          <li>Si aparece <code>h2</code> y no observas paquetes QUIC, prueba otro destino o registra el intento como inconcluso.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>

@@ -1,0 +1,23 @@
+{
+  "protocolo": "ARP",
+  "fecha": "2026-11-26",
+  "navegador": "Google Chrome 156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "herramienta": "Captura AF_PACKET en una red puente privada de Docker",
+  "accion": "Abrir http://172.23.0.2:8080/prueba desde Chrome.",
+  "origen": "Intercambio del sistema operativo observado antes de la solicitud de Chrome.",
+  "solicitud": {
+    "operacion": 1,
+    "ip_origen": "172.23.0.1",
+    "ip_objetivo": "172.23.0.2"
+  },
+  "respuesta": {
+    "operacion": 2,
+    "ip_origen": "172.23.0.2",
+    "ip_objetivo": "172.23.0.1"
+  },
+  "solicitud_http": {
+    "http": "/prueba",
+    "origen": "172.23.0.1"
+  }
+}

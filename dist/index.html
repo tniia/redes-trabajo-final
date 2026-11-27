@@ -11,18 +11,21 @@
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="index.html">Protocolos en Chrome</a>
-      <span>RyCD · 2026B</span>
+      <nav class="navegacion-portada" aria-label="Navegación principal">
+        <a href="#modulos">Pruebas</a>
+        <a href="guia/index.html">Funcionamiento</a>
+      </nav>
     </div>
   </header>
   <main class="contenedor">
     <section class="intro" aria-labelledby="titulo">
       <div class="intro-texto">
-        <p class="etiqueta">Trabajo final · Redes y Comunicación de Datos</p>
+        <p class="etiqueta">Redes y Comunicación de Datos · Trabajo final</p>
         <h1 id="titulo">Verificación de <span>protocolos de red</span></h1>
-        <p class="bajada">Estudiamos 15 protocolos en Chrome mediante pruebas de navegación, mensajería y video en tiempo real.</p>
+        <p class="bajada">El proyecto busca verificar al menos 15 protocolos en Chrome mediante pruebas de navegación, mensajería y video en tiempo real.</p>
         <div class="acciones-intro">
-          <a class="boton" href="modulos/navegacion/index.html#http">Ver demostración HTTP</a>
-          <a class="enlace-intro" href="#metodo">Cómo los verificamos</a>
+          <a class="boton" href="#modulos">Explorar las pruebas</a>
+          <a class="enlace-intro" href="resultados/index.html">Ver resultados</a>
         </div>
       </div>
       <figure class="diagrama">
@@ -37,34 +40,39 @@
         </div>
       </figure>
     </section>
-    <section class="modulos" aria-labelledby="titulo-modulos">
+    <section class="modulos" id="modulos" aria-labelledby="titulo-modulos">
       <h2 id="titulo-modulos">Módulos de verificación</h2>
-      <p class="descripcion-modulos">Cada módulo reúne tres protocolos y explica dónde observarlos.</p>
+      <p class="descripcion-modulos">Ejecuta una demostración o sigue los pasos para observar el tráfico de Chrome.</p>
       <div class="cuadricula">
-        <a class="tarjeta" href="modulos/navegacion/index.html">
+        <a class="tarjeta" data-modulo="navegacion" href="modulos/navegacion/index.html">
+          <span class="categoria-modulo">Solicitudes y seguridad</span>
           <h3>Navegación web</h3>
           <p>Inspecciona una solicitud, la resolución del dominio y la conexión segura.</p>
           <span class="protocolos"><span>HTTP</span><span>DNS</span><span>TLS</span></span>
         </a>
-        <a class="tarjeta" href="modulos/transporte/index.html">
+        <a class="tarjeta" data-modulo="transporte" href="modulos/transporte/index.html">
+          <span class="categoria-modulo">Conexiones y datagramas</span>
           <h3>Transporte</h3>
           <p>Compara una conexión TCP local con una conexión QUIC sobre UDP.</p>
           <span class="protocolos"><span>TCP</span><span>UDP</span><span>QUIC</span></span>
         </a>
-        <a class="tarjeta" href="modulos/direccionamiento/index.html">
+        <a class="tarjeta" data-modulo="direccionamiento" href="modulos/direccionamiento/index.html">
+          <span class="categoria-modulo">Paquetes y red local</span>
           <h3>Direccionamiento</h3>
           <p>Compara las dos familias IP y observa la resolución de direcciones en la red local.</p>
-          <span class="protocolos"><span>IPv4</span><span>IPv6</span><span>ARP</span></span>
+          <span class="protocolos"><span>IPv4</span><span>IPv6</span><span>ARP</span><span>ICMPv6</span></span>
         </a>
-        <a class="tarjeta" href="modulos/mensajeria/index.html">
+        <a class="tarjeta" data-modulo="mensajeria" href="modulos/mensajeria/index.html">
+          <span class="categoria-modulo">Mensajes en tiempo real</span>
           <h3>Mensajería</h3>
-          <p>Sigue el intercambio de mensajes y el transporte de un canal de datos.</p>
-          <span class="protocolos"><span>WebSocket</span><span>DTLS</span><span>SCTP</span></span>
+          <p>Envía un mensaje por WebSocket o prueba un canal de datos WebRTC.</p>
+          <span class="protocolos"><span>WebSocket</span><span>DTLS</span><span>SCTP</span><span>ICE</span></span>
         </a>
-        <a class="tarjeta" href="modulos/video/index.html">
+        <a class="tarjeta" data-modulo="video" href="modulos/video/index.html">
+          <span class="categoria-modulo">Transmisión WebRTC</span>
           <h3>Video en tiempo real</h3>
-          <p>Usa una sesión WebRTC para observar la conectividad, los paquetes de video y los informes del receptor.</p>
-          <span class="protocolos"><span>STUN</span><span>RTP</span><span>RTCP</span></span>
+          <p>Inicia una transmisión y observa estadísticas de conexión, medios e informes de recepción.</p>
+          <span class="protocolos"><span>STUN</span><span>RTP</span><span>RTCP</span><span>TURN</span></span>
         </a>
       </div>
     </section>

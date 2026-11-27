@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/laboratorio.css">
   <title>Video en tiempo real | Protocolos en Chrome</title>
+  <script src="sesion.js" type="module"></script>
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="../../index.html">Protocolos en Chrome</a>
-      <span>RyCD · 2026B</span>
+      <a class="enlace-cabecera" href="../../guia/index.html">Funcionamiento de la web</a>
     </div>
   </header>
   <main class="contenedor modulo">
@@ -18,32 +19,67 @@
       <h1>Video en tiempo real</h1>
       <p>Observa la negociación entre dos pares WebRTC, sus medios y los informes de recepción.</p>
     </header>
-    <aside class="preparacion" aria-labelledby="titulo-preparacion">
-      <h2 id="titulo-preparacion">Una sesión de video, tres evidencias</h2>
-      <p>Prepara dos pares WebRTC para tu módulo. Puedes generar el video desde un canvas para repetir la prueba sin depender de una cámara.</p>
-    </aside>
+    <section class="prueba demo-video" aria-labelledby="titulo-demo-video">
+      <h2 id="titulo-demo-video">Transmisión WebRTC en vivo</h2>
+      <p>La página genera un patrón de video y lo envía entre dos pares de Chrome. Después de iniciar la transmisión puedes ver las respuestas STUN que confirman conectividad, los paquetes RTP que llevan el video y los datos de retorno de RTCP. La ficha TURN describe cómo comprobar una ruta que usa un servidor intermedio.</p>
+      <div class="pantallas-video">
+        <figure>
+          <canvas id="origen-video" width="320" height="180" role="img" aria-label="Patrón de video generado en la página"></canvas>
+          <figcaption>Origen</figcaption>
+        </figure>
+        <figure>
+          <video id="recepcion-video" width="320" height="180" autoplay muted playsinline aria-label="Video recibido por WebRTC"></video>
+          <figcaption>Recepción</figcaption>
+        </figure>
+      </div>
+      <div class="acciones-demo">
+        <button id="iniciar-video" class="boton" type="button">Iniciar transmisión</button>
+        <button id="detener-video" class="boton boton-secundario" type="button" disabled>Detener</button>
+      </div>
+      <p id="estado-video" role="status">Inicia la prueba para ver las tres lecturas.</p>
+    </section>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#stun">STUN</a>
       <a href="#rtp">RTP</a>
       <a href="#rtcp">RTCP</a>
+      <a href="#turn">TURN</a>
     </nav>
     <section class="prueba" id="stun">
       <h2>STUN</h2>
-      <p>Inicia una negociación ICE entre pares de prueba y registra la conversación.</p>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Permite comprobar conectividad y, cuando se usa un servidor STUN, descubrir cómo se ve una dirección desde fuera de la red.</p>
+      <p>Observa cuántas comprobaciones de conectividad STUN envió Chrome y cuántas respuestas recibió.</p>
+      <pre id="datos-stun">Sin mediciones de esta sesión.</pre>
+      <details class="pasos-prueba">
+        <summary>Encontrar el intercambio STUN</summary>
+        <ol>
+          <li>Usa una sesión de prueba entre dos pares WebRTC que incluya una pista de video.</li>
+          <li>Inicia la captura antes de conectar. Aplica <code>stun</code> y guarda una solicitud <em>Binding Request</em> y su respuesta con el mismo identificador de transacción.</li>
+          <li>Indica si capturaste una comprobación entre pares o una consulta a un servidor STUN.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
-          <dd>Wireshark · stun</dd>
+          <dd>Estadísticas del par ICE o filtro stun en Wireshark</dd>
         </div>
         <div>
           <dt>Evidencia esperada</dt>
-          <dd>Solicitud Binding y respuesta de la misma transacción.</dd>
+          <dd>Respuestas STUN del par ICE seleccionado. En una captura, solicitud Binding y respuesta con la misma transacción.</dd>
         </div>
       </dl>
     </section>
     <section class="prueba" id="rtp">
       <h2>RTP</h2>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Organiza la entrega de audio y video en tiempo real con números de secuencia y marcas de tiempo.</p>
       <p>Transmite unos segundos de video de prueba. Toma dos lecturas de <code>getStats()</code> y compara el contador de paquetes del mismo flujo.</p>
+      <pre id="datos-rtp">Sin mediciones de esta sesión.</pre>
+      <details class="pasos-prueba">
+        <summary>Comparar los contadores del mismo flujo</summary>
+        <ol>
+          <li>Con el video en reproducción, guarda dos lecturas de <code>getStats()</code> de la misma conexión.</li>
+          <li>Compara <code>packetsSent</code> en <code>outbound-rtp</code> o <code>packetsReceived</code> en <code>inbound-rtp</code>. Guarda ambas lecturas y el SSRC.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -57,7 +93,16 @@
     </section>
     <section class="prueba" id="rtcp">
       <h2>RTCP</h2>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Envía informes de control sobre una sesión RTP, por ejemplo sobre pérdida de paquetes y tiempos de ida y vuelta.</p>
       <p>Deja correr la transmisión hasta que aparezcan estadísticas de recepción remota. Registra qué dato del informe corresponde al flujo de la prueba RTP.</p>
+      <pre id="datos-rtcp">Sin mediciones de esta sesión.</pre>
+      <details class="pasos-prueba">
+        <summary>Vincular el informe remoto con el flujo</summary>
+        <ol>
+          <li>Mantén la sesión activa y busca una estadística <code>remote-inbound-rtp</code> que corresponda al flujo RTP.</li>
+          <li>Guarda un dato del informe, como <code>roundTripTime</code> o <code>fractionLost</code>, y el identificador <code>localId</code> o SSRC que permite relacionarlo con el flujo.</li>
+        </ol>
+      </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
@@ -67,6 +112,16 @@
           <dt>Evidencia esperada</dt>
           <dd>Informe remote-inbound-rtp que permita identificar el flujo y un dato de recepción.</dd>
         </div>
+      </dl>
+    </section>
+    <section class="prueba" id="turn">
+      <h2>TURN</h2>
+      <p class="estado-protocolo">Pendiente de verificación</p>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Permite que dos pares intercambien datos a través de un servidor de retransmisión.</p>
+      <p>Usa una sesión WebRTC que tenga acceso a un servidor TURN de prueba. Selecciona el uso de retransmisión y envía un mensaje o video.</p>
+      <dl>
+        <div><dt>Dónde observar</dt><dd>Estadísticas WebRTC o registro del servidor TURN.</dd></div>
+        <div><dt>Evidencia esperada</dt><dd>Un candidato seleccionado de tipo <code>relay</code> que realmente transportó datos.</dd></div>
       </dl>
     </section>
   </main>

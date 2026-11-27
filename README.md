@@ -27,9 +27,11 @@ La instalación se hace una vez. Abre [Mensajería](http://127.0.0.1:8765/modulo
 
 ## Trabajar en equipo
 
+La [explicación técnica de la web](http://127.0.0.1:8765/guia/) describe las demos, el código y las herramientas de observación. La [página de resultados](http://127.0.0.1:8765/resultados/) resume la sesión de prueba. Los registros completos se guardan en `evidencias/`. La tabla incluye los 18 protocolos y distingue los observados de los pendientes.
+
 - [Plan, reparto de desarrollo e informe, y criterios de entrega](docs/PLAN.md)
 - [Guía de DevTools y protocolo de pruebas](docs/VERIFICACION.md)
 - [Formato para registrar evidencias](evidencias/README.md)
 - [Plantilla del informe de Redes](https://docs.google.com/document/d/1be_UWIql_KW5pv3pf1ZYgfE-e7-QCYuoG9_43l5sSJo)
 
-HTTP y WebSocket tienen demos ejecutables. Las demás fichas indican el procedimiento y la señal que debe verificar cada responsable. El resultado de cada prueba se registra en su módulo y en el informe del grupo.
+HTTP, WebSocket, el canal de datos y el video WebRTC tienen demos ejecutables. Las pruebas de canal y video usan los dos pares en Chrome y funcionan con el servidor HTTP. Las demás fichas indican cómo observar los protocolos. El resultado de cada prueba se registra en su módulo y en el informe del grupo.

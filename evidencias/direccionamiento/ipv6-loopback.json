@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-11-26",
+  "navegador": "Google Chrome 156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "herramienta": "Captura AF_PACKET en loopback con filtro de puertos del proyecto",
+  "protocolo": "IPv6",
+  "accion": "Abrir /modulos/direccionamiento/ en el servidor de puerto 8766 desde Chrome.",
+  "paquete": {
+    "version": 6,
+    "origen": "::1",
+    "destino": "::1",
+    "puerto_origen": 41724,
+    "puerto_destino": 8766,
+    "secuencia": 152826831,
+    "confirmacion": 596605102,
+    "banderas": [
+      "ACK"
+    ],
+    "solicitud": "GET /modulos/direccionamiento/ HTTP/1.1"
+  }
+}

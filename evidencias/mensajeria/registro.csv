@@ -1,4 +1,5 @@
 protocolo,fecha,chrome_version,sistema,accion,herramienta,evidencia,estado,resultado
-WebSocket,,,,,,,pendiente,
-DTLS,,,,,,,pendiente,
-SCTP,,,,,,,pendiente,
+WebSocket,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Pulsar Enviar mensaje en Mensajería.,Chrome DevTools Protocol,websocket-chrome.json,observado,Estado 101. El servidor devolvió el mismo mensaje.
+DTLS,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Pulsar Probar canal WebRTC en Mensajería.,API WebRTC de Chrome,dtls-chrome.json,observado,DTLS: connected en el transporte del canal WebRTC.
+SCTP,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Pulsar Probar canal WebRTC en Mensajería.,API WebRTC de Chrome,sctp-chrome.json,observado,"Estado connected, atributo a=sctp-port:5000 y recepción del mensaje."
+ICE,,,,,,,pendiente,

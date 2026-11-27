@@ -1,0 +1,29 @@
+{
+  "protocolo": "DNS",
+  "fecha": "2026-11-26",
+  "navegador": "Google Chrome 156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "herramienta": "Chrome NetLog y captura de los datagramas DNS del dominio de prueba",
+  "accion": "Abrir https://www.rfc-editor.org/ en un perfil nuevo de Chrome.",
+  "resolucionSolicitadaPorChrome": "https://www.rfc-editor.org",
+  "consulta": {
+    "dominio": "www.rfc-editor.org",
+    "id_dns": 36996,
+    "respuesta": false,
+    "rcode": 0,
+    "respuestas": 0,
+    "tipo": "A",
+    "puerto_origen": 57498,
+    "puerto_destino": 53
+  },
+  "respuesta": {
+    "dominio": "www.rfc-editor.org",
+    "id_dns": 36996,
+    "respuesta": true,
+    "rcode": 0,
+    "respuestas": 2,
+    "tipo": "A",
+    "puerto_origen": 53,
+    "puerto_destino": 57498
+  }
+}

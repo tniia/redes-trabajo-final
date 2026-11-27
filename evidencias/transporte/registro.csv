@@ -1,4 +1,4 @@
 protocolo,fecha,chrome_version,sistema,accion,herramienta,evidencia,estado,resultado
-TCP,,,,,,,pendiente,
-UDP,,,,,,,pendiente,
-QUIC,,,,,,,pendiente,
+TCP,2026-11-26,Google Chrome 156.0.8078.79,Linux 7.2.11-arch1-1,Abrir /modulos/transporte/prueba-tcp.txt en una conexión nueva de Chrome.,Captura AF_PACKET en loopback con filtro de puertos del proyecto,tcp-loopback.json,observado,"SYN, SYN/ACK y ACK identificados en la misma conexión al servidor local."
+UDP,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Iniciar una transmisión WebRTC con video generado en la página.,RTCPeerConnection.getStats() en Chrome,udp-chrome.json,observado,Chrome identificó UDP en el par ICE seleccionado de la transmisión WebRTC.
+QUIC,2026-11-26,Chrome/156.0.8078.79,Linux 7.2.11-arch1-1,Abrir la página de prueba HTTPS de Cloudflare y observar el protocolo negociado.,Chrome DevTools Protocol,quic-chrome.json,observado,Chrome negoció h3 (HTTP/3 sobre QUIC) con el sitio de prueba.

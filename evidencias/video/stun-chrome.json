@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-11-26",
+  "navegador": "Chrome/156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "protocolo": "STUN",
+  "herramienta": "RTCPeerConnection.getStats() en Chrome",
+  "accion": "Iniciar una transmisión WebRTC con video generado en la página.",
+  "lectura": "Par ICE: succeeded\nSolicitudes STUN: 4\nRespuestas STUN: 4\nTransporte del candidato: udp"
+}
