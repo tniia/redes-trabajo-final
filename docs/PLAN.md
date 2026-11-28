@@ -4,7 +4,9 @@
 
 ## División técnica en cinco módulos
 
-El equipo elegirá responsables después de revisar el alcance y la dificultad de cada módulo. Cada persona modifica su carpeta en `dist/modulos/` y su carpeta en `evidencias/`. Cada rama parte de `main` y puede ejecutarse con el mismo servidor. Una prueba externa usa su propio destino y una demo WebRTC establece sus propios pares. Las revisiones cruzadas empiezan al tener un borrador que se pueda repetir.
+Sandra implementó por error la prueba de ICE del módulo de Mensajería. A raíz de ese avance, Sandra queda a cargo de **Mensajería** y Diego pasa a **Navegación**.
+
+El equipo elegirá a los responsables de los demás módulos después de revisar su alcance y dificultad. Cada persona modifica su carpeta en `dist/modulos/` y su carpeta en `evidencias/`. Cada rama parte de `main` y puede ejecutarse con el mismo servidor. Una prueba externa usa su propio destino y una demo WebRTC establece sus propios pares. Las revisiones cruzadas empiezan al tener un borrador que se pueda repetir.
 
 | Módulo y rama | Pruebas y dificultad estimada | Responsabilidad de integración | Exposición |
 |---|---|---|---|
