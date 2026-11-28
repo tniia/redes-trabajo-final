@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-11-28",
+  "navegador": "Chrome/158.0.8127.88",
+  "sistema": "Linux 7.2.9-arch1-1",
+  "protocolo": "ICE",
+  "herramienta": "RTCPeerConnection.getStats() en Chrome",
+  "accion": "Pulsar Probar canal WebRTC y consultar la ficha ICE en Mensajería.",
+  "entorno": "Chrome en modo headless. Playwright sirvió los archivos locales sin modificar WebRTC.",
+  "lectura": "Par seleccionado: CPCyfEfKik_HhqYk1ip\nEstado del par: succeeded\nCandidato local: host\nCandidato remoto: host\nNominado: true"
+}

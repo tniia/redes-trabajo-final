@@ -20,7 +20,6 @@ Cada integrante entrega las evidencias de las pruebas que complete, una conclusi
 
 | Protocolo | Tarea del módulo | Cómo se sabe que quedó listo |
 |---|---|---|
-| **ICE** · Mensajería | En `dist/modulos/mensajeria/canal.js`, consulta `getStats()` después de abrir el canal y antes de cerrar los pares. Muestra en la ficha ICE el par seleccionado y los tipos de candidato local y remoto. | El par coincide con el transporte activo y la evidencia muestra su identificador o sus candidatos y el estado de la conexión. |
 | **TURN** · Video | En `dist/modulos/video/sesion.js`, añade una modalidad de retransmisión que acepte un servidor TURN de prueba en tiempo de ejecución. Si el cambio requiere extender `crearPares`, conserva la configuración por defecto para las demás demos. | La sesión de prueba envía o recibe datos con un candidato seleccionado de tipo `relay`. El registro indica el resultado y mantiene las credenciales fuera del proyecto. |
 | **ICMPv6** · Direccionamiento | En una red IPv6 local, abre desde Chrome el sitio de un equipo de prueba y captura en la interfaz activa. Guarda la evidencia en `evidencias/direccionamiento/` y aclara los pasos en `dist/modulos/direccionamiento/index.html` si hace falta. | La captura muestra la solicitud y el anuncio de vecino vinculados al acceso de Chrome, con una nota sobre el papel del sistema operativo. |
 
@@ -56,7 +55,7 @@ La presentación es el apoyo visual de la exposición. En el módulo Video se us
 
 El PDF lista HTTP, DNS, FTP y «SMPTP» como ejemplos. Conviene confirmar si el docente espera FTP y SMTP y si cuenta protocolos observados en la interfaz del sistema durante una acción de Chrome. Resolverlo antes de cerrar la lista. Registrar cualquier ejemplo de compatibilidad como tal con navegador, versión y resultado.
 
-La guía tiene 18 protocolos distribuidos en los cinco módulos. Queda confirmar el criterio del docente para las versiones de IP y los casos observados en la red local. ICE, TURN e ICMPv6 siguen pendientes.
+La guía tiene 18 protocolos distribuidos en los cinco módulos. Queda confirmar el criterio del docente para las versiones de IP y los casos observados en la red local. TURN e ICMPv6 siguen pendientes.
 
 ## Para cada integrante o su agente
 
