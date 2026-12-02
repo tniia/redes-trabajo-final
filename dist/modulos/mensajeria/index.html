@@ -64,7 +64,7 @@
     <section class="prueba" id="dtls">
       <h2>DTLS</h2>
       <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Cifra y autentica los datos transportados sobre datagramas. WebRTC lo usa para proteger el canal de datos.</p>
-      <p>Abre un canal de datos entre dos pares en esta pestaña. La misma prueba muestra el estado de SCTP en la ficha de abajo.</p>
+      <p>Abre un canal de datos entre dos pares en esta pestaña. La misma prueba muestra los resultados de SCTP e ICE en sus fichas.</p>
       <button id="probar-canal" class="boton" type="button">Probar canal WebRTC</button>
       <pre id="estado-dtls" role="status">La prueba aún no ha comenzado.</pre>
       <details class="pasos-prueba">
@@ -110,13 +110,13 @@
     </section>
     <section class="prueba" id="ice">
       <h2>ICE</h2>
-      <p class="estado-protocolo">Pendiente de verificación</p>
       <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Prueba rutas posibles entre dos pares y selecciona una para enviar datos.</p>
-      <p>Abre <code>chrome://webrtc-internals/</code> antes de iniciar el canal de datos. Busca el par de candidatos seleccionado en las estadísticas.</p>
+      <p>Ejecuta <strong>Probar canal WebRTC</strong> y guarda el par que Chrome seleccionó para el canal de datos.</p>
       <a class="boton" href="#dtls">Abrir la demo WebRTC</a>
+      <pre id="estado-ice" role="status">Ejecuta la prueba del canal WebRTC para ver el resultado.</pre>
       <dl>
-        <div><dt>Dónde observar</dt><dd>Diagnósticos WebRTC de Chrome.</dd></div>
-        <div><dt>Evidencia esperada</dt><dd>El identificador del par seleccionado, sus candidatos y la nominación si está disponible.</dd></div>
+        <div><dt>Dónde observar</dt><dd>WebRTC · estadísticas del transporte del canal de datos.</dd></div>
+        <div><dt>Evidencia esperada</dt><dd>El identificador y el estado del par seleccionado, el tipo de cada candidato y la nominación si está disponible.</dd></div>
       </dl>
     </section>
   </main>

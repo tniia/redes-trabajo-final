@@ -11,7 +11,7 @@ El equipo elegirá responsables después de revisar el alcance y la dificultad d
 | **Navegación** · `modulo/navegacion` | **Inicial.** Repite HTTP, DNS y TLS y conserva evidencia de la solicitud, la resolución del dominio y la conexión segura. |
 | **Transporte** · `modulo/transporte` | **Intermedia.** Comprueba TCP, UDP y QUIC. Usa el recurso TCP local y una conexión que negocie HTTP/3. |
 | **Direccionamiento** · `modulo/direccionamiento` | **Intermedia.** Repite IPv4, IPv6 y ARP y completa ICMPv6. Usa loopback para las pruebas IP locales y una interfaz activa para las pruebas entre vecinos. |
-| **Mensajería** · `modulo/mensajeria` | **Intermedia-alta.** Repite el eco WebSocket y el canal WebRTC para DTLS y SCTP. Completa la lectura de ICE. |
+| **Mensajería** · `modulo/mensajeria` | **Intermedia-alta.** Repite el eco WebSocket y el canal WebRTC. Comprueba los datos de ICE, DTLS y SCTP y guarda la evidencia. |
 | **Video** · `modulo/video` | **Alta.** Usa la sesión WebRTC incluida para comprobar STUN, RTP y RTCP. Añade la prueba TURN con un servidor de prueba. |
 
 Las demos de Mensajería y Video se ejecutan por separado. La dificultad de QUIC y ARP depende de la red de prueba.
@@ -20,7 +20,6 @@ Las demos de Mensajería y Video se ejecutan por separado. La dificultad de QUIC
 
 | Protocolo | Tarea del módulo | Cómo se sabe que quedó listo |
 |---|---|---|
-| **ICE** · Mensajería | En `dist/modulos/mensajeria/canal.js`, consulta `getStats()` después de abrir el canal y antes de cerrar los pares. Muestra en la ficha ICE el par seleccionado y los tipos de candidato local y remoto. | El par coincide con el transporte activo y la evidencia muestra su identificador o sus candidatos y el estado de la conexión. |
 | **TURN** · Video | En `dist/modulos/video/sesion.js`, añade una modalidad de retransmisión que acepte un servidor TURN de prueba en tiempo de ejecución. Si el cambio requiere extender `crearPares`, conserva la configuración por defecto para las demás demos. | La sesión de prueba envía o recibe datos con un candidato seleccionado de tipo `relay`. El registro indica el resultado y mantiene las credenciales fuera del proyecto. |
 | **ICMPv6** · Direccionamiento | En una red IPv6 local, abre desde Chrome el sitio de un equipo de prueba y captura en la interfaz activa. Guarda la evidencia en `evidencias/direccionamiento/` y aclara los pasos en `dist/modulos/direccionamiento/index.html` si hace falta. | La captura muestra la solicitud y el anuncio de vecino vinculados al acceso de Chrome, con una nota sobre el papel del sistema operativo. |
 
@@ -32,7 +31,7 @@ Reúne al menos 15 protocolos con evidencia localizable. Registra la versión de
 
 El PDF lista HTTP, DNS, FTP y «SMPTP» como ejemplos. Conviene confirmar si el docente espera FTP y SMTP y si cuenta protocolos observados en la interfaz del sistema durante una acción de Chrome. Resolverlo antes de cerrar la lista. Registrar cualquier ejemplo de compatibilidad como tal con navegador, versión y resultado.
 
-La guía tiene 18 protocolos distribuidos en los cinco módulos. Queda confirmar el criterio del docente para las versiones de IP y los casos observados en la red local. ICE, TURN e ICMPv6 siguen pendientes.
+La guía tiene 18 protocolos distribuidos en los cinco módulos. Queda confirmar el criterio del docente para las versiones de IP y los casos observados en la red local. TURN e ICMPv6 siguen pendientes.
 
 ## Para cada integrante o su agente
 
