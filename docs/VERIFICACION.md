@@ -41,7 +41,7 @@ Los cinco módulos reúnen 18 protocolos. Quien tome un bloque trabaja en su mó
 
 - Las instrucciones o cambios de código que hagan reproducible su prueba en el módulo.
 - Una fila por protocolo en `evidencias/<módulo>/registro.csv`, con fecha, versión de Chrome, acción, herramienta, archivo de evidencia y resultado. Los registros que ya existen sirven como referencia. Al repetir una prueba, conserva el archivo de referencia y enlaza tu propia evidencia.
-- Un párrafo para el informe que explique qué dato observaste y por qué permite identificar ese protocolo. Si la señal no aparece, registra el intento y lo que faltó.
+- Una explicación en el registro de cada prueba que indique qué dato observaste y por qué permite identificar ese protocolo. Si la señal no aparece, registra el intento y lo que faltó.
 
 ## Demos WebRTC
 
