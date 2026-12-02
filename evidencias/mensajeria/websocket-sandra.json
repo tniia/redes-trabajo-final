@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-12-02",
+  "navegador": "Chrome/158.0.8127.88",
+  "sistema": "Linux 7.3.6-arch1-1",
+  "protocolo": "WebSocket",
+  "herramienta": "Chrome DevTools Protocol",
+  "accion": "Pulsar Enviar mensaje en Mensajería con el servidor HTTP (127.0.0.1:8765) y el servidor de eco (127.0.0.1:8767) activos.",
+  "entorno": "Chrome en modo headless conectado por CDP a http://127.0.0.1:8765/modulos/mensajeria/.",
+  "url": "ws://127.0.0.1:8767/eco",
+  "respuestaDeApertura": {
+    "estado": 101,
+    "texto": "Switching Protocols",
+    "cabeceras": {
+      "Upgrade": "websocket",
+      "Connection": "Upgrade",
+      "Sec-WebSocket-Accept": "YM7XFTKDT7wlUAv/dCEtOUfIttY="
+    }
+  },
+  "tramas": {
+    "enviada": {
+      "opcode": 1,
+      "mask": true,
+      "payloadData": "Mensaje de prueba de Redes"
+    },
+    "recibida": {
+      "opcode": 1,
+      "mask": false,
+      "payloadData": "Mensaje de prueba de Redes"
+    }
+  },
+  "mensajes": {
+    "enviado": "Mensaje de prueba de Redes",
+    "recibido": "Mensaje de prueba de Redes"
+  },
+  "lectura": "Conexión: ws://127.0.0.1:8767/eco\nEnviado: Mensaje de prueba de Redes\nRecibido: Mensaje de prueba de Redes"
+}
