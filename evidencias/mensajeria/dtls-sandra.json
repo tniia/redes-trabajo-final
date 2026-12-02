@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-02",
+  "navegador": "Chrome/158.0.8127.88",
+  "sistema": "Linux 7.3.6-arch1-1",
+  "protocolo": "DTLS",
+  "herramienta": "API WebRTC de Chrome",
+  "accion": "Pulsar Probar canal WebRTC en Mensajería.",
+  "entorno": "Chrome en modo headless sobre http://127.0.0.1:8765/modulos/mensajeria/.",
+  "campo": "pc.sctp.transport.state",
+  "lectura": "DTLS: connected"
+}
