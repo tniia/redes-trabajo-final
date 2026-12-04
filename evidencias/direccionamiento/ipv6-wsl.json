@@ -1,0 +1,11 @@
+{
+  "protocolo": "ipv6",
+  "fecha": "2026-12-03T22:10:55-05:00",
+  "chrome": "Google Chrome 158.0.8127.107",
+  "sistema": "Ubuntu WSL2",
+  "interfaz": "lo",
+  "url": "http://[::1]:8766/modulos/direccionamiento/",
+  "filtro": "ip6 and tcp port 8766",
+  "resultado_chrome": "Documento recibido con encabezado Direccionamiento",
+  "extracto_tcpdump": "00:00:00:00:00:00 > 00:00:00:00:00:00, ethertype IPv6 (0x86dd), length 94: (flowlabel 0x16d37, hlim 64, next-header TCP (6), payload length 40) ::1.33332 > ::1.8766: Flags [S], cksum 0x0030 (incorrect -> 0x721b), seq 214196774, win 65476, options [mss 65476,sackOK,TS val 2623286353 ecr 0,nop,wscale 10], length 0\n00:00:00:00:00:00 > 00:00:00:00:00:00, ethertype IPv6 (0x86dd), length 86: (flowlabel 0x16d37, hlim 64, next-header TCP (6), payload length 32) ::1.33332 > ::1.8766: Flags [.], cksum 0x0028 (incorrect -> 0x6305), seq 214196775, ack 4105033165, win 64, options [nop,nop,TS val 2623286353 ecr 302209772], length 0"
+}

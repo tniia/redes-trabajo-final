@@ -1,0 +1,11 @@
+{
+  "protocolo": "icmpv6",
+  "fecha": "2026-12-03T22:10:59-05:00",
+  "chrome": "Google Chrome 158.0.8127.107",
+  "sistema": "Ubuntu WSL2",
+  "interfaz": "lab0",
+  "url": "http://[fd00:2026::2]:8768/modulos/direccionamiento/",
+  "filtro": "icmp6 or tcp port 8768",
+  "resultado_chrome": "Documento recibido con encabezado Direccionamiento",
+  "extracto_tcpdump": "fa:fa:0c:a0:63:27 > 33:33:ff:00:00:02, ethertype IPv6 (0x86dd), length 86: (hlim 255, next-header ICMPv6 (58), payload length 32) fd00:2026::1 > ff02::1:ff00:2: [icmp6 sum ok] ICMP6, neighbor solicitation, length 32, who has fd00:2026::2\n92:dd:f9:1c:69:e4 > fa:fa:0c:a0:63:27, ethertype IPv6 (0x86dd), length 86: (hlim 255, next-header ICMPv6 (58), payload length 32) fd00:2026::2 > fd00:2026::1: [icmp6 sum ok] ICMP6, neighbor advertisement, length 32, tgt is fd00:2026::2, Flags [solicited, override]\nfa:fa:0c:a0:63:27 > 92:dd:f9:1c:69:e4, ethertype IPv6 (0x86dd), length 94: (flowlabel 0xcec2d, hlim 64, next-header TCP (6), payload length 40) fd00:2026::1.36734 > fd00:2026::2.8768: Flags [S], cksum 0x3a7f (incorrect -> 0x7130), seq 3760927922, win 64800, options [mss 1440,sackOK,TS val 1158124491 ecr 0,nop,wscale 10], length 0"
+}

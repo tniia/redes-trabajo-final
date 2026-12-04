@@ -1,0 +1,11 @@
+{
+  "protocolo": "ipv4",
+  "fecha": "2026-12-03T22:10:53-05:00",
+  "chrome": "Google Chrome 158.0.8127.107",
+  "sistema": "Ubuntu WSL2",
+  "interfaz": "lo",
+  "url": "http://127.0.0.1:8765/modulos/direccionamiento/",
+  "filtro": "ip and tcp port 8765",
+  "resultado_chrome": "Documento recibido con encabezado Direccionamiento",
+  "extracto_tcpdump": "00:00:00:00:00:00 > 00:00:00:00:00:00, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 35890, offset 0, flags [DF], proto TCP (6), length 60)\n    127.0.0.1.34312 > 127.0.0.1.8765: Flags [S], cksum 0xfe30 (incorrect -> 0x6902), seq 1111054086, win 65495, options [mss 65495,sackOK,TS val 382570154 ecr 0,nop,wscale 10], length 0"
+}
