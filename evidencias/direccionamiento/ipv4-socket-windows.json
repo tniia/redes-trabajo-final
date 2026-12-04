@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-03T21:59:52.972378-05:00",
+  "chrome": "Google Chrome for Testing 159.0.8154.6",
+  "url": "http://127.0.0.1:53480/modulos/direccionamiento/",
+  "events": [
+    {
+      "request": "GET /modulos/direccionamiento/ HTTP/1.1",
+      "status": 200,
+      "client": [
+        "127.0.0.1",
+        61572
+      ],
+      "server": [
+        "127.0.0.1",
+        53480
+      ],
+      "family": "AF_INET"
+    }
+  ]
+}

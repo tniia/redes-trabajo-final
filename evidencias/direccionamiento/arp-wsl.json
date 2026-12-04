@@ -1,0 +1,11 @@
+{
+  "protocolo": "arp",
+  "fecha": "2026-12-03T22:10:57-05:00",
+  "chrome": "Google Chrome 158.0.8127.107",
+  "sistema": "Ubuntu WSL2",
+  "interfaz": "lab0",
+  "url": "http://192.0.2.2:8767/modulos/direccionamiento/",
+  "filtro": "arp or tcp port 8767",
+  "resultado_chrome": "Documento recibido con encabezado Direccionamiento",
+  "extracto_tcpdump": "fa:fa:0c:a0:63:27 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 192.0.2.2 tell 192.0.2.1, length 28\n92:dd:f9:1c:69:e4 > fa:fa:0c:a0:63:27, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 192.0.2.2 is-at 92:dd:f9:1c:69:e4, length 28\n    192.0.2.1.37078 > 192.0.2.2.8767: Flags [S], cksum 0x8432 (incorrect -> 0xcf7b), seq 655559580, win 64240, options [mss 1460,sackOK,TS val 2781572604 ecr 0,nop,wscale 10], length 0"
+}
