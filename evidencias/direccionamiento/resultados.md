@@ -2,7 +2,7 @@
 
 Resumen de los registros disponibles al 3 de diciembre de 2026. Cada enlace lleva al archivo citado por el registro del responsable.
 
-| M?dulo | Protocolo | Estado | Anexo |
+| Módulo | Protocolo | Estado | Anexo |
 |---|---|---|---|
 | direccionamiento | IPv4 | observado | [ipv4-loopback.json](../direccionamiento/ipv4-loopback.json) |
 | direccionamiento | IPv6 | observado | [ipv6-loopback.json](../direccionamiento/ipv6-loopback.json) |
@@ -27,12 +27,12 @@ Resumen de los registros disponibles al 3 de diciembre de 2026. Cada enlace llev
 
 ## Direccionamiento
 
-En Windows, Chrome recibi? la p?gina con estado HTTP 200 en ambas conexiones. El servidor IPv4 registr? 127.0.0.1 como origen y destino. El servidor IPv6 registr? ::1 en ambos extremos. Ambas solicitudes recorrieron loopback. Las pantallas muestran la p?gina recibida y los registros del servidor identifican la familia de direcciones. Para completar la comparaci?n de cabeceras en Windows falta capturar los paquetes.
+En Windows, Chrome recibió la página con estado HTTP 200 en ambas conexiones. El servidor IPv4 registró 127.0.0.1 como origen y destino. El servidor IPv6 registró ::1 en ambos extremos. Ambas solicitudes recorrieron loopback. Las pantallas muestran la página recibida y los registros del servidor identifican la familia de direcciones. Para completar la comparación de cabeceras en Windows falta capturar los paquetes.
 
-[Pantalla IPv4](ipv4-chrome-windows.png) ? [Pantalla IPv6](ipv6-chrome-windows.png)
+[Pantalla IPv4](ipv4-chrome-windows.png) · [Pantalla IPv6](ipv6-chrome-windows.png)
 
-En la referencia de Linux, los encabezados extra?dos indican versi?n 4 y versi?n 6. En el ensayo ARP previo, 172.23.0.1 pregunt? por 172.23.0.2 y recibi? una respuesta antes del acceso HTTP. ARP permite al sistema resolver la direcci?n MAC del vecino IPv4. Para documentar el caso equivalente en IPv6 falta capturar Neighbor Solicitation y Neighbor Advertisement durante el acceso a otro equipo.
+En la referencia de Linux, los encabezados extraídos indican versión 4 y versión 6. En el ensayo ARP previo, 172.23.0.1 preguntó por 172.23.0.2 y recibió una respuesta antes del acceso HTTP. ARP permite al sistema resolver la dirección MAC del vecino IPv4. Para documentar el caso equivalente en IPv6 falta capturar Neighbor Solicitation y Neighbor Advertisement durante el acceso a otro equipo.
 
 ## Conclusiones del equipo
 
-Pendiente de incorporar la conclusi?n de cada responsable y confirmar qu? evidencias admite el docente para el recuento final.
+Pendiente de incorporar la conclusión de cada responsable y confirmar qué evidencias admite el docente para el recuento final.
