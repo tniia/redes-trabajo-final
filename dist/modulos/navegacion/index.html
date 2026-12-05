@@ -61,7 +61,7 @@
         <summary>Encontrar la consulta y la respuesta</summary>
         <ol>
           <li>Inicia un registro en <code>chrome://net-export/</code> o una captura en Wireshark antes de abrir el dominio.</li>
-          <li>Identifica una consulta y su respuesta asociadas al dominio. En Wireshark puedes usar <code>dns</code> si la consulta es visible.</li>
+          <li>Si la consulta es visible en Wireshark, aplica el filtro <code>dns</code>. Busca el nombre consultado y el tipo de registro (<code>A</code> para IPv4 o <code>AAAA</code> para IPv6). Guarda la consulta y la respuesta con el mismo identificador de transacción, junto con la dirección devuelta.</li>
           <li>Si solo aparece una resolución desde caché o el registro no identifica un intercambio DNS, repite con otro dominio o anota la limitación.</li>
         </ol>
       </details>
