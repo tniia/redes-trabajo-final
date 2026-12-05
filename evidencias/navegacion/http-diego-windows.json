@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-05",
+  "navegador": "Chrome/158.0.8127.107",
+  "sistema": "Windows 10.0.19045",
+  "protocolo": "HTTP",
+  "accion": "Pulsar Solicitar archivo.",
+  "herramienta": "Chrome DevTools Protocol",
+  "entorno": "Chrome for Testing en modo headless.",
+  "lectura": {
+    "url": "http://127.0.0.1:8765/modulos/navegacion/prueba-http.txt?prueba=1796497231872",
+    "metodo": "GET",
+    "estado": 200,
+    "lectura": "GET /modulos/navegacion/prueba-http.txt?prueba=1796497231872\nRespuesta HTTP 200 OK\nTiempo observado: 3 ms\nEl servidor entregó el archivo de prueba del laboratorio.",
+    "versionHttp": "http/1.1",
+    "servidor": "Node.js en 127.0.0.1:8765"
+  }
+}

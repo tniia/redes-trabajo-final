@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-05",
+  "navegador": "Chrome/158.0.8127.107",
+  "sistema": "Windows 10.0.19045",
+  "protocolo": "TLS",
+  "accion": "Abrir https://example.com/ con QUIC desactivado.",
+  "herramienta": "Chrome DevTools Protocol",
+  "entorno": "Chrome for Testing en modo headless.",
+  "lectura": {
+    "url": "https://example.com/",
+    "version": "TLS 1.3",
+    "cifrado": "AES_128_GCM"
+  }
+}

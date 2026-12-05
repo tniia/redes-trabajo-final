@@ -1,0 +1,49 @@
+{
+  "fecha": "2026-12-05",
+  "navegador": "Chrome/158.0.8127.107",
+  "sistema": "Windows 10.0.19045",
+  "protocolo": "DNS",
+  "accion": "Abrir https://example.com/ con DNS seguro.",
+  "herramienta": "Chrome NetLog",
+  "entorno": "Chrome for Testing en modo headless.",
+  "lectura": {
+    "resolvedor": "https://dns.google/dns-query",
+    "idFuenteNetLog": 143,
+    "eventos": [
+      {
+        "evento": "DNS_TRANSACTION",
+        "datos": {
+          "hostname": "example.com",
+          "query_type": 1
+        }
+      },
+      {
+        "evento": "DNS_TRANSACTION_QUERY",
+        "datos": {
+          "qname": "example.com"
+        }
+      },
+      {
+        "evento": "DNS_TRANSACTION_HTTPS_ATTEMPT",
+        "datos": {
+          "source_dependency": {
+            "id": 144,
+            "type": 44
+          }
+        }
+      },
+      {
+        "evento": "DNS_TRANSACTION_RESPONSE",
+        "datos": {
+          "additional_answer_count": 1,
+          "answer_count": 2,
+          "rcode": 0,
+          "source_dependency": {
+            "id": 144,
+            "type": 44
+          }
+        }
+      }
+    ]
+  }
+}
