@@ -1,5 +1,11 @@
 import { crearPares } from '../../assets/pares.js';
 
+const formulario = document.querySelector('#formulario-turn');
+const usarTurn = document.querySelector('#usar-turn');
+const camposTurn = document.querySelector('#campos-turn');
+const entradaUrlTurn = document.querySelector('#turn-url');
+const entradaUsuarioTurn = document.querySelector('#turn-usuario');
+const entradaCredencialTurn = document.querySelector('#turn-credencial');
 const iniciar = document.querySelector('#iniciar-video');
 const detener = document.querySelector('#detener-video');
 const estado = document.querySelector('#estado-video');
@@ -8,7 +14,55 @@ const canvas = document.querySelector('#origen-video');
 const stun = document.querySelector('#datos-stun');
 const rtp = document.querySelector('#datos-rtp');
 const rtcp = document.querySelector('#datos-rtcp');
+const turn = document.querySelector('#datos-turn');
 let sesion;
+
+function actualizarVisibilidadTurn() {
+  if (!usarTurn || !camposTurn) return;
+  const activo = usarTurn.checked;
+  camposTurn.hidden = !activo;
+  if (entradaUrlTurn) {
+    entradaUrlTurn.required = activo;
+    if (!activo) entradaUrlTurn.removeAttribute('aria-invalid');
+  }
+}
+
+usarTurn?.addEventListener('change', actualizarVisibilidadTurn);
+entradaUrlTurn?.addEventListener('input', () => {
+  entradaUrlTurn.removeAttribute('aria-invalid');
+  entradaUrlTurn.setCustomValidity('');
+});
+actualizarVisibilidadTurn();
+
+function leerConfiguracionTurn() {
+  if (!usarTurn?.checked) {
+    return { modoTurn: false, configuracion: undefined, urlTurn: null };
+  }
+
+  const url = entradaUrlTurn?.value.trim() ?? '';
+  if (!/^turns?:.+/.test(url)) {
+    if (entradaUrlTurn) {
+      entradaUrlTurn.setAttribute('aria-invalid', 'true');
+      entradaUrlTurn.focus();
+    }
+    throw new Error('Ingresa una URL TURN válida (debe empezar por turn: o turns:).');
+  }
+
+  const servidor = { urls: url };
+  const usuario = entradaUsuarioTurn?.value.trim() ?? '';
+  const credencial = entradaCredencialTurn?.value ?? '';
+  if (usuario) servidor.username = usuario;
+  if (credencial) servidor.credential = credencial;
+
+  return {
+    modoTurn: true,
+    urlTurn: url,
+    configuracion: {
+      iceServers: [servidor],
+      iceTransportPolicy: 'relay',
+    },
+  };
+}
 
 function dibujarPatron(contexto, tiempo) {
   contexto.fillStyle = '#102838';
@@ -43,13 +97,15 @@ async function leerEstadisticas(prueba) {
     const valores = [...reportes.values()];
     const transporte = valores.find((fila) => fila.type === 'transport' && fila.selectedCandidatePairId);
     const par = reportes.get(transporte?.selectedCandidatePairId);
+    const candidatoLocal = par ? reportes.get(par.localCandidateId) : null;
+    const candidatoRemoto = par ? reportes.get(par.remoteCandidateId) : null;
+
     if (par && Number.isFinite(par.responsesReceived)) {
-      const candidato = reportes.get(par.localCandidateId);
       stun.textContent = [
         `Par ICE: ${par.state}`,
         `Solicitudes STUN: ${par.requestsSent ?? 'sin dato'}`,
         `Respuestas STUN: ${par.responsesReceived}`,
-        `Transporte del candidato: ${candidato?.protocol ?? 'sin dato'}`,
+        `Transporte del candidato: ${candidatoLocal?.protocol ?? 'sin dato'}`,
       ].join('\n');
     }
 
@@ -74,6 +130,23 @@ async function leerEstadisticas(prueba) {
       }
     }
 
+    if (turn && par) {
+      if (prueba.modoTurn) {
+        const tipoLocal = candidatoLocal?.candidateType ?? 'sin dato';
+        const tipoRemoto = candidatoRemoto?.candidateType ?? 'sin dato';
+        turn.textContent = [
+          `Par ICE: ${par.state}`,
+          `Candidato local: ${tipoLocal} (${candidatoLocal?.protocol ?? 'sin dato'}, relay: ${candidatoLocal?.relayProtocol ?? 'sin dato'})`,
+          `Candidato remoto: ${tipoRemoto} (${candidatoRemoto?.protocol ?? 'sin dato'})`,
+          `Servidor TURN: ${candidatoLocal?.url ?? prueba.urlTurn}`,
+          `Bytes enviados / recibidos: ${par.bytesSent ?? 0} / ${par.bytesReceived ?? 0}`,
+          `Paquetes RTP enviados: ${flujo?.packetsSent ?? 0}`,
+        ].join('\n');
+      } else {
+        turn.textContent = `Modo directo (${candidatoLocal?.candidateType ?? 'host'} ↔ ${candidatoRemoto?.candidateType ?? 'host'}). Activa la retransmisión TURN con un servidor de prueba para observar un candidato relay.`;
+      }
+    }
+
     prueba.muestreo = setTimeout(() => leerEstadisticas(prueba), 1000);
   } catch (error) {
     if (sesion !== prueba) return;
@@ -82,10 +155,22 @@ async function leerEstadisticas(prueba) {
   }
 }
 
-iniciar.addEventListener('click', async () => {
+async function iniciarTransmision() {
+  let opcionesTurn;
+  try {
+    opcionesTurn = leerConfiguracionTurn();
+  } catch (error) {
+    estado.textContent = error.message;
+    return;
+  }
+
   iniciar.disabled = true;
-  estado.textContent = 'Conectando los pares WebRTC…';
-  [stun, rtp, rtcp].forEach((salida) => { salida.textContent = 'Esperando la primera medición…'; });
+  estado.textContent = opcionesTurn.modoTurn
+    ? 'Conectando los pares WebRTC mediante retransmisión TURN…'
+    : 'Conectando los pares WebRTC…';
+  [stun, rtp, rtcp, turn].forEach((salida) => {
+    if (salida) salida.textContent = 'Esperando la primera medición…';
+  });
   let prueba;
 
   try {
@@ -93,7 +178,12 @@ iniciar.addEventListener('click', async () => {
     dibujarPatron(contexto, 0);
     const flujo = canvas.captureStream(10);
     try {
-      prueba = { flujo, pares: crearPares() };
+      prueba = {
+        flujo,
+        pares: crearPares(opcionesTurn.configuracion),
+        modoTurn: opcionesTurn.modoTurn,
+        urlTurn: opcionesTurn.urlTurn,
+      };
     } catch (error) {
       flujo.getTracks().forEach((pista) => pista.stop());
       throw error;
@@ -107,9 +197,11 @@ iniciar.addEventListener('click', async () => {
     });
     emisor.addTrack(flujo.getVideoTracks()[0], flujo);
 
-    await prueba.pares.conectar();
+    await prueba.pares.conectar(opcionesTurn.modoTurn ? 12000 : 8000);
     if (sesion !== prueba) return;
-    estado.textContent = 'Sesión activa. Las lecturas se actualizan cada segundo.';
+    estado.textContent = opcionesTurn.modoTurn
+      ? 'Sesión activa por retransmisión TURN. Las lecturas se actualizan cada segundo.'
+      : 'Sesión activa. Las lecturas se actualizan cada segundo.';
     leerEstadisticas(prueba);
   } catch (error) {
     if (prueba && sesion !== prueba) return;
@@ -117,7 +209,16 @@ iniciar.addEventListener('click', async () => {
     iniciar.disabled = false;
     estado.textContent = `No se pudo iniciar la sesión: ${error.message}`;
   }
-});
+}
+
+if (formulario) {
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    iniciarTransmision();
+  });
+} else {
+  iniciar.addEventListener('click', iniciarTransmision);
+}
 
 detener.addEventListener('click', () => {
   finalizar();

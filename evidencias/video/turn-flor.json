@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-12-05",
+  "navegador": "Chrome/158.0.8127.88",
+  "sistema": "Linux 7.3.6-arch1-1",
+  "protocolo": "TURN",
+  "herramienta": "RTCPeerConnection.getStats() en Chrome y registro del servidor TURN local (RFC 8656)",
+  "accion": "Activar Forzar retransmisión TURN (iceTransportPolicy: relay) en /modulos/video/, ingresar servidor TURN y credenciales temporales en tiempo de ejecución e iniciar la transmisión.",
+  "entorno": "Chrome en modo headless contra un servidor TURN UDP local de prueba en 127.0.0.1:3478 (credenciales efímeras ingresadas solo en tiempo de ejecución, fuera del repositorio).",
+  "origen": "Par ICE seleccionado en getStats() con candidatos local y remoto de tipo relay y transacciones Allocate Success Response en el servidor TURN.",
+  "lectura": "Par ICE: succeeded\nCandidato local: relay (udp, relay: udp)\nCandidato remoto: relay (udp)\nServidor TURN: turn:127.0.0.1:3478?transport=udp\nBytes enviados / recibidos: 14867 / 2442\nPaquetes RTP enviados: 26",
+  "servidor_turn": {
+    "url": "turn:127.0.0.1:3478?transport=udp",
+    "realm": "turn.lab.local",
+    "allocates": [
+      {
+        "transaction_id": "6d766e3177454f5179307868",
+        "client": "127.0.0.1:59652",
+        "relayed_address": "127.0.0.1:57807",
+        "response": "Allocate Success Response (0x0103)",
+        "lifetime": 600
+      },
+      {
+        "transaction_id": "7435444e4656596162335a32",
+        "client": "127.0.0.1:33247",
+        "relayed_address": "127.0.0.1:48914",
+        "response": "Allocate Success Response (0x0103)",
+        "lifetime": 600
+      }
+    ],
+    "permissions": 2,
+    "channel_binds": 2,
+    "relayed_client_to_peer": 61,
+    "relayed_peer_to_client": 61,
+    "relayed_bytes": 39022
+  }
+}
