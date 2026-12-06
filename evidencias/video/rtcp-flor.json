@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-05",
+  "navegador": "Chrome/158.0.8127.88",
+  "sistema": "Linux 7.3.6-arch1-1",
+  "protocolo": "RTCP",
+  "herramienta": "RTCPeerConnection.getStats() en Chrome",
+  "accion": "Mantener activa la transmisión WebRTC en /modulos/video/ hasta recibir el informe remoto del flujo RTP.",
+  "entorno": "Chrome en modo headless sobre /modulos/video/ en la misma sesión de video de la prueba RTP.",
+  "origen": "Reporte remote-inbound-rtp vinculado por localId y SSRC al flujo outbound-rtp de video.",
+  "ssrc": 1467762243,
+  "round_trip_time_ms": 1.0,
+  "mediciones_rtt": 1,
+  "lectura": "SSRC: 1467762243\nIda y vuelta (RTT): 1.0 ms\nMediciones RTT: 1"
+}

@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-05",
+  "navegador": "Chrome/158.0.8127.88",
+  "sistema": "Linux 7.3.6-arch1-1",
+  "protocolo": "RTP",
+  "herramienta": "RTCPeerConnection.getStats() en Chrome",
+  "accion": "Iniciar una transmisión WebRTC con video generado en la página y comparar dos lecturas consecutivas de outbound-rtp.",
+  "entorno": "Chrome en modo headless sobre /modulos/video/ con transmisión activa de video de prueba.",
+  "origen": "Reporte outbound-rtp (kind: video) en RTCPeerConnection.getStats().",
+  "ssrc": 1467762243,
+  "paquetes_enviados": 35,
+  "incremento_paquetes": 10,
+  "lectura": "SSRC: 1467762243\nPaquetes enviados: 35\nPaquetes desde la lectura anterior: 10"
+}

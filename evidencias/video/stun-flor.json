@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-05",
+  "navegador": "Chrome/158.0.8127.88",
+  "sistema": "Linux 7.3.6-arch1-1",
+  "protocolo": "STUN",
+  "herramienta": "RTCPeerConnection.getStats() en Chrome",
+  "accion": "Iniciar una transmisión WebRTC en modo directo en /modulos/video/.",
+  "entorno": "Chrome en modo headless sobre /modulos/video/ con video generado en canvas entre dos pares locales.",
+  "origen": "Estadísticas del par ICE seleccionado (selectedCandidatePairId) y candidato local en getStats().",
+  "lectura": "Par ICE: succeeded\nSolicitudes STUN: 4\nRespuestas STUN: 4\nTransporte del candidato: udp"
+}
