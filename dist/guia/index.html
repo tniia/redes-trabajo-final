@@ -3,18 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../assets/laboratorio.css">
+  <link rel="stylesheet" href="../assets/laboratorio.css?v=9">
   <title>Funcionamiento de la aplicación | Protocolos en Chrome</title>
+  <script type="module" src="../assets/ui.js?v=9"></script>
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="../index.html">Protocolos en Chrome</a>
-      <a class="enlace-cabecera" href="../resultados/index.html">Resultados</a>
+      <nav class="navegacion-portada" aria-label="Navegación principal">
+        <a href="../index.html#modulos">Módulos</a>
+        <a href="../resultados/index.html">Resultados</a>
+        <a href="index.html" aria-current="page">Funcionamiento</a>
+      </nav>
     </div>
   </header>
   <main class="contenedor guia">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="../index.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Funcionamiento</span>
+    </nav>
     <header class="encabezado-modulo">
+      <span class="etiqueta-modulo">Arquitectura técnica</span>
       <h1>Funcionamiento de la aplicación</h1>
       <p>Chrome realiza una prueba de red. La web muestra el resultado que puede leer el navegador y las fichas indican dónde observar el protocolo.</p>
     </header>
@@ -27,6 +38,10 @@
           <dd><p><code>http.js</code> usa <code>fetch()</code> para solicitar un archivo al servidor local. La pantalla muestra el método, el estado HTTP y el tiempo de la solicitud. En DevTools se puede inspeccionar ese mismo intercambio.</p></dd>
         </div>
         <div>
+          <dt><a href="../modulos/transporte/index.html#udp">UDP WebRTC</a></dt>
+          <dd><p><code>udp.js</code> conecta dos pares locales en Chrome y lee <code>RTCPeerConnection.getStats()</code> para mostrar el protocolo <code>udp</code>, puertos y contadores STUN.</p></dd>
+        </div>
+        <div>
           <dt><a href="../modulos/mensajeria/index.html#websocket">WebSocket</a></dt>
           <dd><p><code>websocket.js</code> abre una conexión con el servidor de eco, envía un mensaje y muestra el texto devuelto. DevTools permite ver el estado <code>101</code> y los dos mensajes de la conexión.</p></dd>
         </div>
@@ -36,7 +51,7 @@
         </div>
         <div>
           <dt><a href="../modulos/video/index.html">Video WebRTC</a></dt>
-          <dd><p><code>sesion.js</code> transmite un patrón generado en la página. Lee las estadísticas de conectividad STUN, los paquetes RTP y los informes RTCP.</p></dd>
+          <dd><p><code>sesion.js</code> transmite un patrón generado en la página. Lee las estadísticas de conectividad STUN, los paquetes RTP, los informes RTCP y el modo opcional de retransmisión TURN (<code>iceTransportPolicy: "relay"</code>).</p></dd>
         </div>
       </dl>
     </section>
@@ -64,12 +79,12 @@
       <h2 id="estructura">Cómo está organizado el código</h2>
       <dl class="lista-modulos">
         <div>
-          <dt>Interfaz web</dt>
-          <dd><p><code>dist/index.html</code> abre los cinco módulos. Cada página en <code>dist/modulos/</code> reúne sus controles y el procedimiento para observar sus protocolos.</p></dd>
+          <dt>Interfaz modular</dt>
+          <dd><p><code>dist/assets/laboratorio.css</code> importa módulos CSS con <code>@layer</code> (<code>tokens</code>, <code>base</code>, <code>componentes</code>, <code>portada</code>, <code>modulos</code>) y <code>dist/assets/ui.js</code> aporta pestañas, checklists y filtros sin frameworks.</p></dd>
         </div>
         <div>
           <dt>Conexión entre pares</dt>
-          <dd><p><code>dist/assets/pares.js</code> reúne e intercambia candidatos ICE y descripciones de sesión. Mensajería y Video crean sus propios pares.</p></dd>
+          <dd><p><code>dist/assets/pares.js</code> reúne e intercambia candidatos ICE y descripciones de sesión. Transporte, Mensajería y Video crean sus propios pares.</p></dd>
         </div>
         <div>
           <dt>Servidor HTTP</dt>
@@ -82,5 +97,9 @@
       </dl>
     </section>
   </main>
+  <footer class="contenedor pie">
+    <span>Trabajo final de Redes y Comunicación de Datos · 2026B</span>
+    <span>HTML · CSS Modular · Vanilla JS</span>
+  </footer>
 </body>
 </html>

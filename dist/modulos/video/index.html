@@ -3,19 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../../assets/laboratorio.css">
+  <link rel="stylesheet" href="../../assets/laboratorio.css?v=9">
   <title>Video en tiempo real | Protocolos en Chrome</title>
   <script src="sesion.js" type="module"></script>
+  <script type="module" src="../../assets/ui.js?v=9"></script>
 </head>
-<body>
+<body data-modulo="video">
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="../../index.html">Protocolos en Chrome</a>
-      <a class="enlace-cabecera" href="../../guia/index.html">Funcionamiento de la web</a>
+      <nav class="navegacion-portada" aria-label="Navegación principal">
+        <a href="../../index.html#modulos">Módulos</a>
+        <a href="../../resultados/index.html">Resultados</a>
+        <a href="../../guia/index.html">Funcionamiento</a>
+      </nav>
     </div>
   </header>
   <main class="contenedor modulo">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="../../index.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Módulo 05 · Video en tiempo real</span>
+    </nav>
     <header class="encabezado-modulo">
+      <span class="etiqueta-modulo">Módulo 05 · Transmisión WebRTC</span>
       <h1>Video en tiempo real</h1>
       <p>Observa la negociación entre dos pares WebRTC, sus medios y los informes de recepción.</p>
     </header>

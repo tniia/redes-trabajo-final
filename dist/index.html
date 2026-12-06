@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Trabajo final de Redes y Comunicación de Datos sobre la verificación de protocolos en Chrome.">
-  <link rel="stylesheet" href="assets/laboratorio.css">
+  <link rel="stylesheet" href="assets/laboratorio.css?v=9">
   <title>Verificación de protocolos en Chrome | Trabajo final</title>
+  <script type="module" src="assets/ui.js?v=9"></script>
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="index.html">Protocolos en Chrome</a>
       <nav class="navegacion-portada" aria-label="Navegación principal">
-        <a href="#modulos">Pruebas</a>
+        <a href="#modulos">Módulos</a>
+        <a href="resultados/index.html">Resultados</a>
         <a href="guia/index.html">Funcionamiento</a>
       </nav>
     </div>
@@ -20,81 +22,165 @@
   <main class="contenedor">
     <section class="intro" aria-labelledby="titulo">
       <div class="intro-texto">
-        <p class="etiqueta">Redes y Comunicación de Datos · Trabajo final</p>
+        <p class="etiqueta">Redes y Comunicación de Datos · 2026B</p>
         <h1 id="titulo">Verificación de <span>protocolos de red</span></h1>
-        <p class="bajada">El proyecto busca verificar al menos 15 protocolos en Chrome mediante pruebas de navegación, mensajería y video en tiempo real.</p>
+        <p class="bajada">Laboratorio interactivo para ejecutar tráfico real en Chrome y comprobar 18 protocolos de navegación, transporte, direccionamiento, mensajería y video.</p>
+        <div class="metricas-portada" aria-label="Resumen del laboratorio">
+          <div class="metrica">
+            <strong>18/18</strong>
+            <span>Observados</span>
+          </div>
+          <div class="metrica">
+            <strong>5</strong>
+            <span>Módulos</span>
+          </div>
+          <div class="metrica">
+            <strong>Chrome</strong>
+            <span>DevTools + WebRTC</span>
+          </div>
+        </div>
         <div class="acciones-intro">
-          <a class="boton" href="#modulos">Explorar las pruebas</a>
-          <a class="enlace-intro" href="resultados/index.html">Ver resultados</a>
+          <a class="boton" href="#modulos">Explorar pruebas →</a>
+          <a class="boton boton-secundario" href="resultados/index.html">Ver resultados</a>
         </div>
       </div>
-      <figure class="diagrama">
-        <figcaption>Ejemplo de una solicitud HTTP</figcaption>
-        <div class="flujo">
-          <span class="nodo nodo-chrome">Chrome</span>
-          <div class="canales">
-            <span class="canal canal-ida">Solicitud</span>
-            <span class="canal canal-vuelta">Respuesta</span>
+      <figure class="diagrama" data-simulador>
+        <div class="diagrama-cabecera">
+          <figcaption data-sim="titulo">Flujo HTTP/1.1 · Solicitud y respuesta</figcaption>
+          <div class="simulador-tabs" role="tablist" aria-label="Protocolos de ejemplo">
+            <button type="button" class="simulador-tab" role="tab" data-proto="http" aria-selected="true" tabindex="0">HTTP</button>
+            <button type="button" class="simulador-tab" role="tab" data-proto="websocket" aria-selected="false" tabindex="-1">WS</button>
+            <button type="button" class="simulador-tab" role="tab" data-proto="webrtc" aria-selected="false" tabindex="-1">WebRTC</button>
+            <button type="button" class="simulador-tab" role="tab" data-proto="quic" aria-selected="false" tabindex="-1">QUIC</button>
           </div>
-          <span class="nodo nodo-servidor">Servidor</span>
+        </div>
+        <div class="flujo">
+          <span class="nodo nodo-chrome" data-sim="origen">Chrome</span>
+          <div class="canales">
+            <span class="canal canal-ida" data-sim="ida">GET /prueba-http.txt</span>
+            <span class="canal canal-vuelta" data-sim="vuelta">200 OK · 54 bytes</span>
+          </div>
+          <span class="nodo nodo-servidor" data-sim="destino">Servidor</span>
+        </div>
+        <div class="diagrama-meta">
+          <span data-sim="capa">Aplicación sobre TCP</span>
+          <strong data-sim="herramienta">DevTools → Red → Headers</strong>
         </div>
       </figure>
     </section>
+
     <section class="modulos" id="modulos" aria-labelledby="titulo-modulos">
-      <h2 id="titulo-modulos">Módulos de verificación</h2>
-      <p class="descripcion-modulos">Ejecuta una demostración o sigue los pasos para observar el tráfico de Chrome.</p>
+      <div class="encabezado-seccion">
+        <div>
+          <h2 id="titulo-modulos">Módulos de verificación</h2>
+        </div>
+        <p class="descripcion-modulos">Elige un módulo para ejecutar su demo en Chrome o seguir el checklist paso a paso.</p>
+      </div>
       <div class="cuadricula">
         <a class="tarjeta" data-modulo="navegacion" href="modulos/navegacion/index.html">
-          <span class="categoria-modulo">Solicitudes y seguridad</span>
-          <h3>Navegación web</h3>
-          <p>Inspecciona una solicitud, la resolución del dominio y la conexión segura.</p>
-          <span class="protocolos"><span>HTTP</span><span>DNS</span><span>TLS</span></span>
+          <div class="tarjeta-barra">
+            <span>01 · Solicitudes y seguridad</span>
+            <span>3 pruebas</span>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Navegación web</h3>
+            <p>Envía una solicitud HTTP en vivo e inspecciona la resolución DNS y la conexión segura TLS.</p>
+            <span class="protocolos"><span>HTTP</span><span>DNS</span><span>TLS</span></span>
+          </div>
+          <div class="tarjeta-cta">
+            <span>Abrir módulo</span>
+            <span class="tarjeta-flecha" aria-hidden="true">→</span>
+          </div>
         </a>
+
         <a class="tarjeta" data-modulo="transporte" href="modulos/transporte/index.html">
-          <span class="categoria-modulo">Conexiones y datagramas</span>
-          <h3>Transporte</h3>
-          <p>Compara una conexión TCP local con una conexión QUIC sobre UDP.</p>
-          <span class="protocolos"><span>TCP</span><span>UDP</span><span>QUIC</span></span>
+          <div class="tarjeta-barra">
+            <span>02 · Conexiones y datagramas</span>
+            <span>3 pruebas</span>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Transporte</h3>
+            <p>Prueba el transporte UDP en vivo y compara TCP local con HTTP/3 sobre QUIC.</p>
+            <span class="protocolos"><span>TCP</span><span>UDP</span><span>QUIC</span></span>
+          </div>
+          <div class="tarjeta-cta">
+            <span>Abrir módulo</span>
+            <span class="tarjeta-flecha" aria-hidden="true">→</span>
+          </div>
         </a>
+
         <a class="tarjeta" data-modulo="direccionamiento" href="modulos/direccionamiento/index.html">
-          <span class="categoria-modulo">Paquetes y red local</span>
-          <h3>Direccionamiento</h3>
-          <p>Compara las dos familias IP y observa la resolución de direcciones en la red local.</p>
-          <span class="protocolos"><span>IPv4</span><span>IPv6</span><span>ARP</span><span>ICMPv6</span></span>
+          <div class="tarjeta-barra">
+            <span>03 · Paquetes y red local</span>
+            <span>4 pruebas</span>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Direccionamiento</h3>
+            <p>Compara cabeceras IPv4 e IPv6 y observa el descubrimiento de vecinos ARP e ICMPv6.</p>
+            <span class="protocolos"><span>IPv4</span><span>IPv6</span><span>ARP</span><span>ICMPv6</span></span>
+          </div>
+          <div class="tarjeta-cta">
+            <span>Abrir módulo</span>
+            <span class="tarjeta-flecha" aria-hidden="true">→</span>
+          </div>
         </a>
+
         <a class="tarjeta" data-modulo="mensajeria" href="modulos/mensajeria/index.html">
-          <span class="categoria-modulo">Mensajes en tiempo real</span>
-          <h3>Mensajería</h3>
-          <p>Envía un mensaje por WebSocket o prueba un canal de datos WebRTC.</p>
-          <span class="protocolos"><span>WebSocket</span><span>DTLS</span><span>SCTP</span><span>ICE</span></span>
+          <div class="tarjeta-barra">
+            <span>04 · Mensajes en tiempo real</span>
+            <span>4 pruebas</span>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Mensajería</h3>
+            <p>Ejecuta el servidor de eco WebSocket y negocia un canal WebRTC con DTLS, SCTP e ICE en vivo.</p>
+            <span class="protocolos"><span>WebSocket</span><span>DTLS</span><span>SCTP</span><span>ICE</span></span>
+          </div>
+          <div class="tarjeta-cta">
+            <span>Abrir módulo</span>
+            <span class="tarjeta-flecha" aria-hidden="true">→</span>
+          </div>
         </a>
+
         <a class="tarjeta" data-modulo="video" href="modulos/video/index.html">
-          <span class="categoria-modulo">Transmisión WebRTC</span>
-          <h3>Video en tiempo real</h3>
-          <p>Inicia una transmisión y observa estadísticas de conexión, medios e informes de recepción.</p>
-          <span class="protocolos"><span>STUN</span><span>RTP</span><span>RTCP</span><span>TURN</span></span>
+          <div class="tarjeta-barra">
+            <span>05 · Transmisión WebRTC</span>
+            <span>4 pruebas</span>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Video en tiempo real</h3>
+            <p>Inicia una transmisión sintética en Chrome para medir STUN, paquetes RTP, informes RTCP y retransmisión TURN.</p>
+            <span class="protocolos"><span>STUN</span><span>RTP</span><span>RTCP</span><span>TURN</span></span>
+          </div>
+          <div class="tarjeta-cta">
+            <span>Abrir módulo</span>
+            <span class="tarjeta-flecha" aria-hidden="true">→</span>
+          </div>
         </a>
       </div>
     </section>
+
     <section class="metodo" id="metodo" aria-labelledby="titulo-metodo">
       <h2 id="titulo-metodo">Cómo verificamos un protocolo</h2>
       <dl class="pasos">
         <div>
           <dt>Ejecutar la prueba</dt>
-          <dd>Hacemos una acción en Chrome que produzca el tráfico que queremos observar.</dd>
+          <dd>Disparamos una acción reproducible en Chrome que genere el tráfico exacto del protocolo.</dd>
         </div>
         <div>
-          <dt>Guardar la evidencia</dt>
-          <dd>Identificamos la solicitud, el paquete o la estadística que corresponde a esa acción.</dd>
+          <dt>Capturar la evidencia</dt>
+          <dd>Identificamos la solicitud, cabecera, paquete o estadística WebRTC que corresponde a esa acción.</dd>
         </div>
         <div>
-          <dt>Explicar el resultado</dt>
-          <dd>Registramos qué demuestra el dato y en qué condiciones lo observamos.</dd>
+          <dt>Documentar el resultado</dt>
+          <dd>Registramos qué dato demuestra el protocolo, la versión de Chrome y el entorno usado.</dd>
         </div>
       </dl>
-      <p class="ejemplo-metodo"><strong>Ejemplo con HTTP.</strong> El botón solicita un archivo. En DevTools, el método <code>GET</code> y la respuesta <code>200 OK</code> permiten comprobar que Chrome lo pidió y el servidor lo entregó.</p>
+      <p class="ejemplo-metodo"><strong>Ejemplo con HTTP.</strong> Al pulsar el botón de prueba, Chrome envía una solicitud <code>GET</code>. En DevTools, el método y el estado <code>200 OK</code> comprueban la entrega real del recurso.</p>
     </section>
   </main>
-  <footer class="contenedor pie">Trabajo final de Redes y Comunicación de Datos</footer>
+  <footer class="contenedor pie">
+    <span>Trabajo final de Redes y Comunicación de Datos · 2026B</span>
+    <span>HTML · CSS Modular · Vanilla JS</span>
+  </footer>
 </body>
 </html>
