@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/laboratorio.css">
   <title>Transporte | Protocolos en Chrome</title>
+  <script type="module" src="udp.js"></script>
 </head>
 <body>
   <header class="cabecera">
@@ -54,36 +55,40 @@
     <section class="prueba" id="udp">
       <h2>UDP</h2>
       <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Envía datagramas sin establecer una conexión ni garantizar la entrega.</p>
-      <p>Comprueba el transporte del candidato seleccionado en la <a href="../video/index.html#stun">demo WebRTC</a> o identifica el encabezado de un datagrama en la captura de HTTP/3.</p>
+      <p>Pulsa <strong>Probar transporte UDP</strong> para comprobar el transporte del par ICE seleccionado en Chrome, o identifica el encabezado de un datagrama en la captura de HTTP/3.</p>
+      <button id="probar-udp" class="boton" type="button">Probar transporte UDP</button>
+      <pre id="estado-udp" role="status" aria-live="polite">Pulsa el botón para comprobar el transporte UDP en una sesión WebRTC local.</pre>
       <details class="pasos-prueba">
-        <summary>Mostrar el encabezado UDP</summary>
+        <summary>Mostrar el transporte y los puertos UDP</summary>
         <ol>
-          <li>En la demo WebRTC, inicia la transmisión y busca <strong>Transporte del candidato: udp</strong> en el par ICE que está recibiendo respuestas.</li>
-          <li>Para ver los encabezados en Wireshark, usa la captura de HTTP/3 y aplica <code>udp</code>.</li>
-          <li>Acota al mismo destino y registra los puertos de origen y destino de un datagrama de esa conexión.</li>
+          <li>Pulsa <strong>Probar transporte UDP</strong> y verifica <strong>Transporte local: udp</strong>, <strong>Transporte remoto: udp</strong> y sus puertos en el resultado.</li>
+          <li>Como alternativa, también puedes comprobarlo en la <a href="../video/index.html#stun">demo WebRTC de Video</a> buscando <strong>Transporte del candidato: udp</strong>.</li>
+          <li>Para ver los encabezados en Wireshark, usa la captura de HTTP/3 y aplica <code>udp</code> acotando al puerto <code>443</code> y al destino observado.</li>
         </ol>
       </details>
       <dl>
         <div>
           <dt>Dónde observar</dt>
-          <dd>Wireshark · udp</dd>
+          <dd>RTCPeerConnection.getStats() en Chrome o Wireshark · udp</dd>
         </div>
         <div>
           <dt>Evidencia esperada</dt>
-          <dd>Transporte UDP del par ICE seleccionado o encabezado UDP con los puertos del flujo.</dd>
+          <dd>Transporte UDP y puertos del par ICE seleccionado o encabezado UDP del flujo HTTP/3.</dd>
         </div>
       </dl>
     </section>
     <section class="prueba" id="quic">
       <h2>QUIC</h2>
       <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Transporta flujos cifrados sobre UDP. HTTP/3 usa QUIC para llevar las solicitudes web.</p>
-      <p>Reúne la evidencia del mismo destino HTTPS en Chrome y en la captura.</p>
+      <p>Abre el destino HTTPS de prueba en una pestaña con DevTools abierto para verificar <code>h3</code> y correlacionarlo con la captura.</p>
+      <a class="boton" href="https://cloudflare-quic.com/" target="_blank" rel="noopener">Abrir destino HTTP/3</a>
       <details class="pasos-prueba">
         <summary>Correlacionar Chrome con Wireshark</summary>
         <ol>
-          <li>Abre DevTools → Red, activa <strong>Protocol</strong> e inicia Wireshark en la interfaz activa.</li>
-          <li>Visita un destino con HTTP/3. Si ves <code>h3</code>, registra la solicitud y busca los paquetes con el filtro <code>quic</code>.</li>
-          <li>Si aparece <code>h2</code> y no observas paquetes QUIC, prueba otro destino o registra el intento como inconcluso.</li>
+          <li>Abre <strong>F12 → Red</strong>, activa la columna <strong>Protocol</strong> y marca <strong>Conservar registro</strong>. Si capturas paquetes, inicia Wireshark en la interfaz activa.</li>
+          <li>Pulsa <strong>Abrir destino HTTP/3</strong>. Si la primera respuesta llega por <code>h2</code>, recarga la pestaña para que Chrome aplique <code>Alt-Svc</code> y negocie <code>h3</code>.</li>
+          <li>Guarda la URL, el estado HTTP y el valor <code>h3</code>. En Wireshark aplica el filtro <code>quic</code> para identificar los paquetes del mismo destino.</li>
+          <li>Si solo aparece <code>h2</code> tras recargar y no observas paquetes QUIC, prueba otro destino o registra el intento como inconcluso.</li>
         </ol>
       </details>
       <dl>

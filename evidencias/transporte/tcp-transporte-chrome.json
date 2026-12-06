@@ -1,0 +1,63 @@
+{
+  "fecha": "2026-12-02",
+  "navegador": "Chrome/156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "protocolo": "TCP",
+  "herramienta": "Chrome DevTools Protocol y Chrome NetLog",
+  "accion": "Abrir /modulos/transporte/prueba-tcp.txt en una sesión nueva de Chrome.",
+  "url": "http://127.0.0.1:8765/modulos/transporte/prueba-tcp.txt",
+  "estadoHTTP": 200,
+  "protocoloHttp": "http/1.0",
+  "destinoRemoto": "127.0.0.1:8765",
+  "timingConnectMs": 0,
+  "cuerpo": "Recurso del laboratorio para observar una conexiÃ³n TCP.",
+  "eventosNetLogTcp": [
+    {
+      "evento": "TCP_CONNECT",
+      "fase": 1,
+      "source_id": 105,
+      "params": {
+        "address_list": [
+          "127.0.0.1:8765"
+        ],
+        "aliases": []
+      }
+    },
+    {
+      "evento": "TCP_CONNECT_ATTEMPT",
+      "fase": 1,
+      "source_id": 105,
+      "params": {
+        "address": "127.0.0.1:8765"
+      }
+    },
+    {
+      "evento": "TCP_CONNECT",
+      "fase": 2,
+      "source_id": 105,
+      "params": {
+        "local_address": "127.0.0.1:45410",
+        "remote_address": "127.0.0.1:8765"
+      }
+    },
+    {
+      "evento": "TCP_CONNECT",
+      "fase": 1,
+      "source_id": 114,
+      "params": {
+        "address_list": [
+          "127.0.0.1:8765"
+        ],
+        "aliases": []
+      }
+    },
+    {
+      "evento": "TCP_CONNECT_ATTEMPT",
+      "fase": 1,
+      "source_id": 114,
+      "params": {
+        "address": "127.0.0.1:8765"
+      }
+    }
+  ]
+}

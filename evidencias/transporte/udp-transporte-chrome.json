@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-02",
+  "navegador": "Chrome/156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "protocolo": "UDP",
+  "herramienta": "RTCPeerConnection.getStats() en Chrome (módulo Transporte)",
+  "accion": "Pulsar Probar transporte UDP en /modulos/transporte/.",
+  "lectura": "Par ICE: succeeded\nTransporte local: udp (puerto 37688)\nTransporte remoto: udp (puerto 55820)\nSolicitudes STUN: 3\nRespuestas STUN: 3\nBytes enviados: 2291",
+  "origen": "Protocolo y puertos de los candidatos local y remoto del par ICE seleccionado."
+}

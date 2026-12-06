@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-02",
+  "navegador": "Chrome/156.0.8078.79",
+  "sistema": "Linux 7.2.11-arch1-1",
+  "protocolo": "QUIC",
+  "herramienta": "Chrome DevTools Protocol",
+  "accion": "Abrir https://cloudflare-quic.com/ desde Transporte y recargar para negociar HTTP/3 (h3).",
+  "intentos": [
+    {
+      "url": "https://cloudflare-quic.com/",
+      "status": 200,
+      "protocol": "h2",
+      "remoteIPAddress": "104.18.27.14",
+      "remotePort": 443,
+      "altSvc": "h3=\":443\"; ma=86400"
+    },
+    {
+      "url": "https://cloudflare-quic.com/?h3=1",
+      "status": 200,
+      "protocol": "h2",
+      "remoteIPAddress": "104.18.27.14",
+      "remotePort": 443,
+      "altSvc": "h3=\":443\"; ma=86400"
+    },
+    {
+      "url": "https://cloudflare-quic.com/?h3=2",
+      "status": 200,
+      "protocol": "h3",
+      "remoteIPAddress": "104.18.27.14",
+      "remotePort": 443,
+      "altSvc": "h3=\":443\"; ma=86400"
+    }
+  ],
+  "protocoloHttp": "h3",
+  "estadoHTTP": 200,
+  "destinoRemoto": "104.18.27.14:443",
+  "extractoPagina": "Does my browser support HTTP/3 & QUIC? | When loading this page from Cloudflare's edge network, your browser used HTTP/3. | This page is HTTP/3 & QUIC enabled. Try reloading a few times to spring it into action."
+}
