@@ -3,19 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="../../assets/laboratorio.css">
+  <link rel="stylesheet" href="../../assets/laboratorio.css?v=9">
   <title>Navegación web | Protocolos en Chrome</title>
   <script src="http.js" defer></script>
+  <script type="module" src="../../assets/ui.js?v=9"></script>
 </head>
-<body>
+<body data-modulo="navegacion">
   <header class="cabecera">
     <div class="contenedor marca">
       <a class="identidad" href="../../index.html">Protocolos en Chrome</a>
-      <a class="enlace-cabecera" href="../../guia/index.html">Funcionamiento de la web</a>
+      <nav class="navegacion-portada" aria-label="Navegación principal">
+        <a href="../../index.html#modulos">Módulos</a>
+        <a href="../../resultados/index.html">Resultados</a>
+        <a href="../../guia/index.html">Funcionamiento</a>
+      </nav>
     </div>
   </header>
   <main class="contenedor modulo">
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="../../index.html">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Módulo 01 · Navegación web</span>
+    </nav>
     <header class="encabezado-modulo">
+      <span class="etiqueta-modulo">Módulo 01 · Solicitudes y seguridad</span>
       <h1>Navegación web</h1>
       <p>Sigue una solicitud desde que se resuelve el nombre hasta que el navegador recibe una respuesta.</p>
     </header>

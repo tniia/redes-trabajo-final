@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+
+  /* Superficies pastel suaves y tinta grafito descansada */
+  --papel: #faf8f5;
+  --superficie: #ffffff;
+  --superficie-suave: #f2efe9;
+  --tinta: #1f2430;
+  --tinta-suave: #525969;
+  --tinta-tenue: #767d8e;
+
+  /* Bordes rectos finos (menos agresivos que negro puro) */
+  --borde: #dbd6cc;
+  --borde-fuerte: #2d3342;
+  --borde-suave: #eae6dd;
+  --radio: 0px;
+
+  /* Paleta pastel principal: lavanda + menta + durazno sobre pizarra suave */
+  --acento: #4c3f91;
+  --acento-pastel: #dfd7ff;
+  --acento-suave: #f5f2ff;
+  --chispa: #d4f4e4;
+  --chispa-tinta: #1d5742;
+
+  --terminal-bg: #1f2330;
+  --terminal-borde: #32384b;
+  --terminal-tinta: #f2f4fa;
+  --terminal-cian: #c8bfff;
+  --terminal-verde: #9de8c8;
+  --terminal-violeta: #ffc4ad;
+
+  --exito: #1f6e55;
+  --exito-bg: #edf9f3;
+  --exito-borde: #9edcc0;
+  --aviso: #9a4528;
+  --aviso-bg: #fff3ec;
+  --aviso-borde: #f5bfa6;
+
+  /* Pasos secuenciales en pasteles diferenciados pero calmados */
+  --paso-1: #5a4ca8;
+  --paso-1-pastel: #e4ddff;
+  --paso-1-bg: #f8f6ff;
+
+  --paso-2: #246e5a;
+  --paso-2-pastel: #ccefe0;
+  --paso-2-bg: #f2fbf7;
+
+  --paso-3: #99641b;
+  --paso-3-pastel: #f7e6ba;
+  --paso-3-bg: #fdfaf0;
+
+  --paso-4: #9c3d68;
+  --paso-4-pastel: #f7d6e6;
+  --paso-4-bg: #fdf4f8;
+
+  /* Acento contextual por módulo */
+  --tema: var(--acento);
+  --tema-pastel: var(--acento-pastel);
+  --tema-suave: var(--acento-suave);
+  --tema-tinta: #ffffff;
+
+  /* Alias de compatibilidad con estilos heredados de módulos */
+  --azul: var(--tema);
+  --secundario: var(--tinta-suave);
+
+  /* Tipografía */
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Sombras rectas sutiles con color pastel */
+  --sombra-card: 5px 5px 0 0 #d8d2c6;
+  --sombra-card-sm: 3px 3px 0 0 #e2dcd0;
+  --sombra-tema: 5px 5px 0 0 var(--tema-pastel);
+
+  /* Espaciado y ritmos */
+  --ancho-max: 76rem;
+  --ancho-lectura: 58rem;
+  --transicion: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Identidad pastel única por módulo */
+[data-modulo="navegacion"] {
+  --tema: #35549c;
+  --tema-pastel: #d4e3ff;
+  --tema-suave: #f3f7ff;
+}
+
+[data-modulo="transporte"] {
+  --tema: #a34b29;
+  --tema-pastel: #ffdcc8;
+  --tema-suave: #fff7f2;
+}
+
+[data-modulo="direccionamiento"] {
+  --tema: #8a6214;
+  --tema-pastel: #f8e8b8;
+  --tema-suave: #fefbf1;
+}
+
+[data-modulo="mensajeria"] {
+  --tema: #1e6b53;
+  --tema-pastel: #cceee0;
+  --tema-suave: #f2fbf7;
+}
+
+[data-modulo="video"] {
+  --tema: #9c3564;
+  --tema-pastel: #f7d4e5;
+  --tema-suave: #fdf3f8;
+}
