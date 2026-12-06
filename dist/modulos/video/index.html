@@ -5,6 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../../assets/laboratorio.css">
   <title>Video en tiempo real | Protocolos en Chrome</title>
+  <style>
+    .config-turn {
+      margin-block: 1rem;
+      padding: .9rem 1rem;
+      border: 1px solid var(--borde);
+      border-radius: .5rem;
+      background: #f7fafd;
+    }
+
+    .config-turn legend {
+      padding-inline: .35rem;
+      font-weight: 750;
+    }
+
+    .opcion-turn {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 3rem;
+    }
+
+    .opcion-turn input[type="checkbox"] {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin: 0;
+      accent-color: var(--azul);
+    }
+
+    .opcion-turn label {
+      margin: 0;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .campos-turn {
+      display: grid;
+      gap: .85rem;
+      margin-top: .75rem;
+    }
+
+    .campo-turn {
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+    }
+
+    .campo-turn label {
+      font-weight: 700;
+    }
+
+    .campo-turn input {
+      min-height: 3rem;
+      padding: .65rem .75rem;
+      border: 1px solid #6e8399;
+      border-radius: .5rem;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: max(1rem, 1em);
+    }
+
+    .campo-turn input:focus-visible,
+    .opcion-turn input[type="checkbox"]:focus-visible {
+      outline: 3px solid #2670d8;
+      outline-offset: 2px;
+    }
+
+    .campo-turn input[aria-invalid="true"] {
+      border-color: #b42318;
+    }
+
+    .ayuda-turn {
+      margin: .6rem 0 0;
+      color: var(--secundario);
+      font-size: .875rem;
+    }
+  </style>
   <script src="sesion.js" type="module"></script>
 </head>
 <body>
@@ -21,7 +98,7 @@
     </header>
     <section class="prueba demo-video" aria-labelledby="titulo-demo-video">
       <h2 id="titulo-demo-video">Transmisión WebRTC en vivo</h2>
-      <p>La página genera un patrón de video y lo envía entre dos pares de Chrome. Después de iniciar la transmisión puedes ver las respuestas STUN que confirman conectividad, los paquetes RTP que llevan el video y los datos de retorno de RTCP. La ficha TURN describe cómo comprobar una ruta que usa un servidor intermedio.</p>
+      <p>La página genera un patrón de video y lo envía entre dos pares de Chrome. Después de iniciar la transmisión puedes ver las respuestas STUN que confirman conectividad, los paquetes RTP que llevan el video y los datos de retorno de RTCP. Si activas el modo de retransmisión, la misma sesión usa un servidor TURN configurado en tiempo de ejecución.</p>
       <div class="pantallas-video">
         <figure>
           <canvas id="origen-video" width="320" height="180" role="img" aria-label="Patrón de video generado en la página"></canvas>
@@ -32,11 +109,35 @@
           <figcaption>Recepción</figcaption>
         </figure>
       </div>
-      <div class="acciones-demo">
-        <button id="iniciar-video" class="boton" type="button">Iniciar transmisión</button>
-        <button id="detener-video" class="boton boton-secundario" type="button" disabled>Detener</button>
-      </div>
-      <p id="estado-video" role="status">Inicia la prueba para ver las tres lecturas.</p>
+      <form id="formulario-turn" aria-labelledby="leyenda-turn">
+        <fieldset class="config-turn">
+          <legend id="leyenda-turn">Retransmisión TURN en tiempo de ejecución (opcional)</legend>
+          <div class="opcion-turn">
+            <input id="usar-turn" name="usarTurn" type="checkbox">
+            <label for="usar-turn">Forzar retransmisión TURN (<code>iceTransportPolicy: "relay"</code>)</label>
+          </div>
+          <div class="campos-turn" id="campos-turn" hidden>
+            <div class="campo-turn">
+              <label for="turn-url">URL del servidor TURN</label>
+              <input id="turn-url" name="turnUrl" type="text" placeholder="turn:127.0.0.1:3478?transport=udp" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="ayuda-turn">
+            </div>
+            <div class="campo-turn">
+              <label for="turn-usuario">Usuario TURN</label>
+              <input id="turn-usuario" name="turnUsuario" type="text" placeholder="usuario temporal" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next">
+            </div>
+            <div class="campo-turn">
+              <label for="turn-credencial">Credencial TURN</label>
+              <input id="turn-credencial" name="turnCredencial" type="password" placeholder="credencial temporal" autocomplete="current-password" enterkeyhint="done">
+            </div>
+            <p class="ayuda-turn" id="ayuda-turn">Ingresa un servidor TURN autorizado de prueba (esquema <code>turn:</code> o <code>turns:</code>). Las credenciales solo se mantienen en memoria durante esta sesión y nunca se guardan en el proyecto.</p>
+          </div>
+        </fieldset>
+        <div class="acciones-demo">
+          <button id="iniciar-video" class="boton" type="submit">Iniciar transmisión</button>
+          <button id="detener-video" class="boton boton-secundario" type="button" disabled>Detener</button>
+        </div>
+      </form>
+      <p id="estado-video" role="status" aria-live="polite">Inicia la prueba para ver las lecturas de STUN, RTP, RTCP y TURN.</p>
     </section>
     <nav class="indice-pruebas" aria-label="Pruebas del módulo">
       <a href="#stun">STUN</a>
@@ -116,12 +217,21 @@
     </section>
     <section class="prueba" id="turn">
       <h2>TURN</h2>
-      <p class="estado-protocolo">Pendiente de verificación</p>
-      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Permite que dos pares intercambien datos a través de un servidor de retransmisión.</p>
-      <p>Usa una sesión WebRTC que tenga acceso a un servidor TURN de prueba. Selecciona el uso de retransmisión y envía un mensaje o video.</p>
+      <p class="funcion-protocolo"><strong>Para qué sirve.</strong> Permite que dos pares intercambien datos a través de un servidor de retransmisión cuando no pueden conectarse de forma directa.</p>
+      <p>Activa la opción de retransmisión TURN en la demo superior, ingresa un servidor TURN de prueba en tiempo de ejecución e inicia la transmisión para observar el par seleccionado de tipo <code>relay</code>.</p>
+      <pre id="datos-turn">Sin mediciones de esta sesión.</pre>
+      <details class="pasos-prueba">
+        <summary>Verificar un candidato relay y el tráfico retransmitido</summary>
+        <ol>
+          <li>Marca <strong>Forzar retransmisión TURN</strong> en la demo superior y escribe la URL (<code>turn:</code> o <code>turns:</code>), usuario y credencial temporal del servidor TURN de prueba.</li>
+          <li>Pulsa <strong>Iniciar transmisión</strong> y espera a que el video aparezca en <em>Recepción</em>.</li>
+          <li>Comprueba en esta ficha (o en <code>chrome://webrtc-internals/</code>) que el par ICE seleccionado tiene candidatos de tipo <code>relay</code> y que aumentan los bytes y paquetes RTP enviados.</li>
+          <li>Si controlas el servidor TURN de prueba, conserva el registro de la respuesta satisfactoria a <code>Allocate</code> sin incluir las credenciales en el repositorio.</li>
+        </ol>
+      </details>
       <dl>
-        <div><dt>Dónde observar</dt><dd>Estadísticas WebRTC o registro del servidor TURN.</dd></div>
-        <div><dt>Evidencia esperada</dt><dd>Un candidato seleccionado de tipo <code>relay</code> que realmente transportó datos.</dd></div>
+        <div><dt>Dónde observar</dt><dd>WebRTC · getStats() (selectedCandidatePair y candidateType relay) o registro del servidor TURN</dd></div>
+        <div><dt>Evidencia esperada</dt><dd>Un candidato seleccionado de tipo <code>relay</code> que transportó paquetes de video y, si aplica, respuesta satisfactoria a <code>Allocate</code>.</dd></div>
       </dl>
     </section>
   </main>
